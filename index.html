@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Chủ nghĩa xã hội khoa học</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F3EA;
+    --paper-deep:#EFE8D8;
+    --ink:#1D2B3A;
+    --ink-soft:#4B5768;
+    --seal:#8C2F2F;
+    --seal-deep:#6E2222;
+    --gold:#C9A25C;
+    --gold-soft:#E7D5A8;
+    --pine:#2F5233;
+    --pine-soft:#DCE8DD;
+    --line:#D8CDB3;
+    --shadow: 0 10px 30px rgba(29,43,58,0.08);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 0%, rgba(201,162,92,0.10), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(140,47,47,0.06), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro', sans-serif;
+    min-height:100vh;
+    line-height:1.55;
+  }
+  .paper-texture{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(29,43,58,0.015) 0px, rgba(29,43,58,0.015) 1px, transparent 1px, transparent 3px);
+    opacity:0.5;
+  }
+  h1,h2,h3{
+    font-family:'Noto Serif', serif;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  ::selection{ background: var(--gold-soft); }
+
+  /* ===== Header ===== */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background: rgba(247,243,234,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-seal{
+    width:38px; height:38px; border-radius:50%;
+    border:2px solid var(--seal);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--seal); font-family:'Noto Serif',serif; font-weight:700; font-size:15px;
+    transform:rotate(-8deg);
+    flex-shrink:0;
+  }
+  .brand-text{ font-family:'Noto Serif',serif; }
+  .brand-text .t1{ font-size:15px; font-weight:700; color:var(--ink); line-height:1.15;}
+  .brand-text .t2{ font-size:11.5px; color:var(--ink-soft); letter-spacing:0.04em; text-transform:uppercase; }
+  .nav-tabs{ display:flex; gap:4px; background:var(--paper-deep); padding:4px; border-radius:999px; }
+  .nav-tab{
+    border:none; background:transparent; padding:8px 18px; border-radius:999px;
+    font-family:'Be Vietnam Pro'; font-weight:600; font-size:13.5px; color:var(--ink-soft);
+    cursor:pointer; transition:all .25s ease; white-space:nowrap;
+  }
+  .nav-tab.active{ background:var(--seal); color:var(--paper); box-shadow:var(--shadow); }
+  .nav-tab:not(.active):hover{ color:var(--ink); }
+
+  /* ===== Layout ===== */
+  .shell{ max-width:1180px; margin:0 auto; padding:36px 28px 80px; position:relative; z-index:1; }
+  .view{ display:none; animation:fadein .35s ease; }
+  .view.active{ display:block; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  /* ===== Home ===== */
+  .hero{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap:40px; align-items:center;
+    padding:20px 0 44px;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--seal); margin-bottom:14px;
+  }
+  .hero-eyebrow::before{ content:""; width:22px; height:1.5px; background:var(--seal); display:inline-block; }
+  .hero h1{ font-size:44px; line-height:1.12; color:var(--ink); margin-bottom:16px;}
+  .hero h1 em{ font-style:italic; color:var(--seal); }
+  .hero p.lead{ font-size:16.5px; color:var(--ink-soft); max-width:52ch; margin-bottom:26px; }
+  .hero-stats{ display:flex; gap:28px; margin-bottom:30px; flex-wrap:wrap; }
+  .stat{ }
+  .stat .num{ font-family:'Noto Serif',serif; font-size:30px; font-weight:700; color:var(--ink); }
+  .stat .lab{ font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.06em; }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    border:none; cursor:pointer; font-family:'Be Vietnam Pro'; font-weight:700; font-size:14.5px;
+    padding:14px 26px; border-radius:3px; transition:all .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--seal); color:var(--paper); box-shadow: 0 6px 18px rgba(140,47,47,0.28); }
+  .btn-primary:hover{ background:var(--seal-deep); transform:translateY(-1px); }
+  .btn-ghost{ background:transparent; color:var(--ink); border:1.5px solid var(--line); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  .hero-seal-panel{
+    background:var(--ink); color:var(--paper); border-radius:6px; padding:34px 30px;
+    position:relative; overflow:hidden; box-shadow:var(--shadow);
+  }
+  .hero-seal-panel::before{
+    content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%;
+    border:1.5px solid rgba(201,162,92,0.35);
+  }
+  .hero-seal-panel::after{
+    content:""; position:absolute; right:-10px; top:-10px; width:120px; height:120px; border-radius:50%;
+    border:1.5px solid rgba(201,162,92,0.25);
+  }
+  .panel-label{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px;}
+  .panel-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .panel-list li{ display:flex; align-items:baseline; gap:12px; font-size:14.5px; }
+  .panel-list .idx{ font-family:'Noto Serif',serif; font-weight:700; color:var(--gold); font-size:16px; width:24px; flex-shrink:0;}
+
+  .section-cards{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:8px; }
+  .card.card-highlight{ border-color:var(--seal); background:linear-gradient(180deg, #fff, #FCF4F0); }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:6px; padding:26px 24px;
+    cursor:pointer; transition:all .25s ease; position:relative; overflow:hidden;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--seal); }
+  .card .card-num{
+    position:absolute; top:14px; right:16px; font-family:'Noto Serif',serif; font-weight:700;
+    font-size:13px; color:var(--gold); border:1px solid var(--gold-soft); border-radius:999px; padding:2px 10px;
+  }
+  .card h3{ font-size:19px; margin-bottom:8px; color:var(--ink); padding-right:60px;}
+  .card p{ font-size:13.5px; color:var(--ink-soft); margin:0 0 18px; }
+  .card .go{ font-size:13px; font-weight:700; color:var(--seal); display:flex; align-items:center; gap:6px;}
+
+  /* ===== Quiz view ===== */
+  .quiz-head{
+    display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:22px; gap:20px; flex-wrap:wrap;
+  }
+  .quiz-title{ font-size:26px; }
+  .quiz-sub{ color:var(--ink-soft); font-size:13.5px; margin-top:4px; }
+  .progress-wrap{ display:flex; align-items:center; gap:14px; }
+  .progress-track{
+    width:220px; height:8px; background:var(--paper-deep); border-radius:999px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .progress-fill{ height:100%; background:linear-gradient(90deg, var(--seal), var(--gold)); width:0%; transition:width .4s ease; }
+  .progress-text{ font-size:12.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap;}
+
+  .quiz-toolbar{ display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; align-items:center; }
+  .toolbar-btn{
+    border:1px solid var(--line); background:#fff; color:var(--ink-soft); font-size:12.5px; font-weight:600;
+    padding:7px 14px; border-radius:999px; cursor:pointer; transition:all .2s;
+  }
+  .toolbar-btn.on{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .toolbar-btn:hover{ border-color:var(--seal); }
+  .jump-input{
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:12.5px; width:64px;
+    text-align:center; background:#fff;
+  }
+
+  .card-stage{ position:relative; min-height:420px; }
+  .qcard{
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:34px 34px 26px;
+    box-shadow:var(--shadow);
+  }
+  .qcard-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; gap:16px;}
+  .qcard-index{
+    font-family:'Noto Serif',serif; font-weight:700; font-size:14px; color:var(--seal);
+    border:1.5px solid var(--seal); border-radius:999px; padding:4px 14px; flex-shrink:0;
+  }
+  .flag-btn{
+    background:none; border:none; cursor:pointer; color:var(--ink-soft); font-size:19px; line-height:1;
+    transition:color .2s;
+  }
+  .flag-btn.flagged{ color:var(--gold); }
+  .qcard-question{ font-size:19px; font-weight:600; color:var(--ink); margin-bottom:24px; line-height:1.45; }
+  .options{ display:flex; flex-direction:column; gap:11px; margin-bottom:8px; }
+  .option{
+    display:flex; align-items:flex-start; gap:13px; padding:13px 16px; border:1.5px solid var(--line);
+    border-radius:6px; cursor:pointer; transition:all .18s ease; background:var(--paper);
+  }
+  .option:hover{ border-color:var(--seal); background:#fff; }
+  .option .letter{
+    width:26px; height:26px; border-radius:50%; border:1.5px solid var(--ink-soft); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12.5px; color:var(--ink-soft);
+    font-family:'Noto Serif',serif;
+  }
+  .option .txt{ font-size:14.5px; padding-top:2px; }
+  .option.selected{ border-color:var(--ink); background:#fff; }
+  .option.selected .letter{ border-color:var(--ink); color:var(--ink); background:var(--paper-deep); }
+  .option.correct{ border-color:var(--pine); background:var(--pine-soft); }
+  .option.correct .letter{ background:var(--pine); border-color:var(--pine); color:#fff; }
+  .option.wrong{ border-color:var(--seal); background:#F7E7E7; }
+  .option.wrong .letter{ background:var(--seal); border-color:var(--seal); color:#fff; }
+  .option.disabled{ cursor:default; }
+
+  .explain-box{
+    margin-top:16px; padding:16px 18px; background:var(--paper-deep); border-left:3px solid var(--gold);
+    border-radius:4px; font-size:13.5px; color:var(--ink-soft); display:none;
+  }
+  .explain-box.show{ display:block; animation:fadein .3s ease; }
+  .explain-box b{ color:var(--ink); }
+
+  .qcard-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:26px; }
+  .nav-btn{
+    background:transparent; border:1.5px solid var(--ink); color:var(--ink); font-weight:700;
+    font-size:13.5px; padding:10px 20px; border-radius:3px; cursor:pointer; transition:all .2s;
+  }
+  .nav-btn:hover{ background:var(--ink); color:var(--paper); }
+  .nav-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+  .nav-btn:disabled:hover{ background:transparent; color:var(--ink); }
+
+  /* Short answer + essay */
+  .sa-card{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:30px 32px; margin-bottom:16px; box-shadow: 0 2px 8px rgba(29,43,58,0.04); }
+  .sa-q{ font-size:16px; font-weight:600; margin-bottom:10px; }
+  .sa-num{ color:var(--seal); font-family:'Noto Serif',serif; font-weight:700; margin-right:8px; }
+  .sa-toggle{
+    font-size:12.5px; font-weight:700; color:var(--seal); cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+    user-select:none;
+  }
+  .sa-answer{ display:none; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); font-size:14px; color:var(--ink-soft); }
+  .sa-answer.show{ display:block; animation:fadein .3s ease; }
+
+  .essay-card{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:34px; margin-bottom:24px; }
+  .essay-q{ font-size:17.5px; font-weight:700; margin-bottom:20px; color:var(--ink); font-family:'Noto Serif',serif; }
+  .essay-sec-h{ font-size:14.5px; font-weight:700; color:var(--seal); margin:18px 0 8px; }
+  .essay-sec-p{ font-size:14px; color:var(--ink-soft); margin:0 0 6px; padding-left:14px; }
+
+  /* ===== Exam setup ===== */
+  .setup-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:26px; }
+  .setup-card{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:24px; }
+  .setup-label{ font-weight:700; font-size:15px; margin-bottom:4px; color:var(--ink); }
+  .setup-sub{ font-size:12.5px; color:var(--ink-soft); margin-bottom:16px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    border:1.5px solid var(--line); background:var(--paper); color:var(--ink-soft);
+    font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; cursor:pointer; transition:all .18s;
+  }
+  .chip:hover{ border-color:var(--seal); }
+  .chip.active{ background:var(--seal); border-color:var(--seal); color:#fff; }
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:10px 0; font-size:13.5px; color:var(--ink); cursor:pointer;
+  }
+  .toggle-row + .toggle-row{ border-top:1px dashed var(--line); }
+  .switch{ position:relative; display:inline-block; width:40px; height:22px; flex-shrink:0; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .switch .slider{
+    position:absolute; inset:0; background:var(--line); border-radius:999px; transition:.2s; cursor:pointer;
+  }
+  .switch .slider::before{
+    content:""; position:absolute; width:16px; height:16px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s;
+    box-shadow:0 1px 3px rgba(0,0,0,0.2);
+  }
+  .switch input:checked + .slider{ background:var(--seal); }
+  .switch input:checked + .slider::before{ transform:translateX(18px); }
+
+  .setup-start-row{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .setup-summary{ font-size:13px; color:var(--ink-soft); }
+
+  /* ===== Exam run ===== */
+  .exam-timer{
+    font-family:'Noto Serif',serif; font-weight:700; font-size:15px; color:var(--seal);
+    border:1.5px solid var(--seal); border-radius:999px; padding:5px 14px;
+  }
+  .exam-timer.low{ color:#fff; background:var(--seal); animation:pulse 1s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.6;} }
+
+  .exam-grid{
+    display:flex; flex-wrap:wrap; gap:7px; margin-bottom:22px; padding:16px; background:#fff;
+    border:1px solid var(--line); border-radius:8px; max-height:120px; overflow-y:auto;
+  }
+  .exam-dot{
+    width:30px; height:30px; border-radius:5px; border:1.5px solid var(--line); background:var(--paper);
+    display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700;
+    color:var(--ink-soft); cursor:pointer; transition:all .15s; flex-shrink:0;
+  }
+  .exam-dot:hover{ border-color:var(--seal); }
+  .exam-dot.answered{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .exam-dot.current{ border-color:var(--seal); box-shadow:0 0 0 2px rgba(140,47,47,0.2); }
+
+  .submit-row{ display:flex; justify-content:space-between; margin-top:22px; }
+
+  /* ===== Exam result ===== */
+  .review-item{
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:22px 24px; margin-bottom:14px;
+  }
+  .review-item.correct{ border-left:4px solid var(--pine); }
+  .review-item.wrong{ border-left:4px solid var(--seal); }
+  .review-item.blank{ border-left:4px solid var(--gold); }
+  .review-q{ font-weight:600; font-size:15px; margin-bottom:10px; }
+  .review-opts{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .review-opt{ font-size:13.5px; padding:8px 12px; border-radius:5px; background:var(--paper); }
+  .review-opt.is-correct{ background:var(--pine-soft); font-weight:700; }
+  .review-opt.is-wrong-pick{ background:#F7E7E7; font-weight:700; text-decoration:line-through; }
+  .review-note{ font-size:13px; color:var(--ink-soft); padding-top:8px; border-top:1px dashed var(--line); }
+
+  /* ===== Confirm overlay (in-page, replaces native confirm()) ===== */
+  .confirm-overlay{
+    display:none; position:fixed; inset:0; z-index:200;
+    background:rgba(29,43,58,0.45); backdrop-filter:blur(2px);
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .confirm-overlay.show{ display:flex; animation:fadein .2s ease; }
+  .confirm-box{
+    background:#fff; border-radius:8px; padding:28px 30px; max-width:380px; width:100%;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  }
+  .confirm-title{ font-family:'Noto Serif',serif; font-weight:700; font-size:18px; margin-bottom:10px; color:var(--ink); }
+  .confirm-body{ font-size:13.5px; color:var(--ink-soft); margin-bottom:22px; line-height:1.5; }
+  .confirm-actions{ display:flex; justify-content:flex-end; gap:10px; }
+
+  /* Results */
+  .result-card{
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:44px; text-align:center;
+    box-shadow:var(--shadow); max-width:560px; margin:20px auto;
+  }
+  .result-score{ font-family:'Noto Serif',serif; font-size:64px; font-weight:700; color:var(--seal); margin:14px 0 4px;}
+  .result-label{ color:var(--ink-soft); font-size:14px; margin-bottom:26px; }
+  .result-breakdown{ display:flex; justify-content:center; gap:32px; margin-bottom:30px; }
+  .rb-item .n{ font-size:22px; font-weight:700; font-family:'Noto Serif',serif; }
+  .rb-item.ok .n{ color:var(--pine); }
+  .rb-item.bad .n{ color:var(--seal); }
+  .rb-item .l{ font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em; }
+
+  footer{ text-align:center; padding:30px; color:var(--ink-soft); font-size:12px; border-top:1px solid var(--line); margin-top:40px;}
+
+  @media (max-width: 980px){
+    .section-cards{ grid-template-columns:repeat(2,1fr); }
+    .setup-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 880px){
+    .hero{ grid-template-columns:1fr; }
+    .hero h1{ font-size:32px; }
+    .section-cards{ grid-template-columns:1fr; }
+    .topbar-inner{ padding:12px 16px; flex-wrap:wrap; }
+    .nav-tabs{ order:3; width:100%; overflow-x:auto; }
+    .shell{ padding:24px 16px 60px; }
+    .qcard{ padding:24px 20px 20px; }
+    .quiz-head{ flex-direction:column; align-items:flex-start; }
+  }
+
+  :focus-visible{ outline:2px solid var(--seal); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="paper-texture"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-seal">KH</div>
+      <div class="brand-text">
+        <div class="t1">Ôn tập CNXH Khoa học</div>
+        <div class="t2">Ngân hàng câu hỏi &middot; 2026</div>
+      </div>
+    </div>
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-view="home">Tổng quan</button>
+      <button class="nav-tab" data-view="part1">Luyện tập</button>
+      <button class="nav-tab" data-view="exam-setup">Thi thử</button>
+      <button class="nav-tab" data-view="part2">Câu hỏi ngắn</button>
+      <button class="nav-tab" data-view="part3">Tự luận</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow">Ngân hàng câu hỏi &middot; Đã đối chiếu đáp án</div>
+        <h1>Ôn thi <em>Chủ nghĩa xã hội<br>khoa học</em> một cách chủ động.</h1>
+        <p class="lead">135 câu hỏi lý luận chính trị được hệ thống lại thành ba phần luyện tập: trắc nghiệm có chấm điểm tức thì, câu hỏi ngắn tự kiểm tra, và dàn ý tự luận đầy đủ.</p>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">105</div><div class="lab">Câu trắc nghiệm</div></div>
+          <div class="stat"><div class="num">30</div><div class="lab">Câu hỏi ngắn</div></div>
+          <div class="stat"><div class="num">02</div><div class="lab">Đề tự luận</div></div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" data-goto="exam-setup">Vào thi thử →</button>
+          <button class="btn btn-ghost" data-goto="part1">Luyện tập từng câu</button>
+        </div>
+      </div>
+      <div class="hero-seal-panel">
+        <div class="panel-label">Cấu trúc đề thi</div>
+        <ul class="panel-list">
+          <li><span class="idx">I.</span> Trắc nghiệm 4 lựa chọn — kiểm tra nhanh, có giải thích từng câu.</li>
+          <li><span class="idx">II.</span> Câu hỏi ngắn — tự luận súc tích, đáp án tham khảo ẩn/hiện.</li>
+          <li><span class="idx">III.</span> Tự luận mở rộng — dàn ý đầy đủ theo luận điểm.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-cards">
+      <div class="card card-highlight" data-goto="exam-setup">
+        <span class="card-num">★</span>
+        <h3>Thi thử</h3>
+        <p>Tùy chỉnh số câu, trộn ngẫu nhiên câu hỏi &amp; đáp án, đặt giờ làm bài như thi thật.</p>
+        <span class="go">Thiết lập đề →</span>
+      </div>
+      <div class="card" data-goto="part1">
+        <span class="card-num">I</span>
+        <h3>Luyện tập</h3>
+        <p>105 câu 4 đáp án, chấm điểm ngay khi chọn, có thể lọc câu đã đánh dấu để ôn lại.</p>
+        <span class="go">Vào luyện tập →</span>
+      </div>
+      <div class="card" data-goto="part2">
+        <span class="card-num">II</span>
+        <h3>Câu hỏi ngắn</h3>
+        <p>30 câu tự luận ngắn, che đáp án để tự trả lời trước khi đối chiếu.</p>
+        <span class="go">Xem câu hỏi →</span>
+      </div>
+      <div class="card" data-goto="part3">
+        <span class="card-num">III</span>
+        <h3>Tự luận</h3>
+        <p>2 đề tự luận lớn với dàn ý chi tiết theo từng luận điểm để học thuộc có hệ thống.</p>
+        <span class="go">Xem dàn ý →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 1 -->
+  <section class="view" id="view-part1">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">Phần I &middot; Trắc nghiệm</div>
+        <div class="quiz-sub" id="p1-sub">Câu 1 / 105</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="p1-progress"></div></div>
+        <div class="progress-text" id="p1-progress-text">0 / 105 đã làm</div>
+      </div>
+    </div>
+    <div class="quiz-toolbar">
+      <button class="toolbar-btn on" id="p1-filter-all">Tất cả</button>
+      <button class="toolbar-btn" id="p1-filter-flagged">★ Đã đánh dấu</button>
+      <button class="toolbar-btn" id="p1-filter-wrong">Đã làm sai</button>
+      <span style="flex:1"></span>
+      <input class="jump-input" id="p1-jump" type="number" min="1" max="105" placeholder="#">
+      <button class="toolbar-btn" id="p1-jump-btn">Đến câu</button>
+      <button class="toolbar-btn" id="p1-reset">↺ Làm lại từ đầu</button>
+    </div>
+    <div class="card-stage">
+      <div class="qcard" id="p1-card"></div>
+    </div>
+    <div id="p1-result" style="display:none;"></div>
+  </section>
+
+  <!-- EXAM SETUP -->
+  <section class="view" id="view-exam-setup">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">Thi thử</div>
+        <div class="quiz-sub">Tùy chỉnh đề thi rồi làm bài như thi thật — không thấy đáp án cho đến khi nộp bài.</div>
+      </div>
+    </div>
+
+    <div class="setup-grid">
+      <div class="setup-card">
+        <div class="setup-label">Số lượng câu hỏi</div>
+        <div class="setup-sub">Tổng ngân hàng có 105 câu.</div>
+        <div class="chip-row" id="setup-count-chips">
+          <button class="chip" data-count="10">10 câu</button>
+          <button class="chip" data-count="20">20 câu</button>
+          <button class="chip" data-count="30">30 câu</button>
+          <button class="chip" data-count="50">50 câu</button>
+          <button class="chip" data-count="105">Toàn bộ (105)</button>
+        </div>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-label">Trộn đề</div>
+        <div class="setup-sub">Mô phỏng việc mỗi lần thi đề được xáo lại.</div>
+        <label class="toggle-row">
+          <span>Trộn thứ tự câu hỏi</span>
+          <span class="switch"><input type="checkbox" id="opt-shuffle-q" checked><span class="slider"></span></span>
+        </label>
+        <label class="toggle-row">
+          <span>Trộn thứ tự đáp án A/B/C/D trong mỗi câu</span>
+          <span class="switch"><input type="checkbox" id="opt-shuffle-a" checked><span class="slider"></span></span>
+        </label>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-label">Thời gian làm bài</div>
+        <div class="setup-sub">Tự động nộp bài khi hết giờ.</div>
+        <div class="chip-row" id="setup-time-chips">
+          <button class="chip" data-min="0">Không giới hạn</button>
+          <button class="chip" data-min="10">10 phút</button>
+          <button class="chip" data-min="20">20 phút</button>
+          <button class="chip" data-min="45">45 phút</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-start-row">
+      <button class="btn btn-primary" id="startExamBtn">Bắt đầu thi →</button>
+      <div class="setup-summary" id="setupSummary"></div>
+    </div>
+  </section>
+
+  <!-- EXAM RUN -->
+  <section class="view" id="view-exam-run">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">Đang thi thử</div>
+        <div class="quiz-sub" id="exam-sub">Câu 1 / 20</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="exam-timer" id="exam-timer" style="display:none;">⏱ <span id="exam-timer-text">--:--</span></div>
+        <div class="progress-track"><div class="progress-fill" id="exam-progress"></div></div>
+        <div class="progress-text" id="exam-progress-text">0 / 20 đã làm</div>
+      </div>
+    </div>
+
+    <div class="exam-grid" id="exam-grid"></div>
+
+    <div class="card-stage">
+      <div class="qcard" id="exam-card"></div>
+    </div>
+
+    <div class="submit-row">
+      <button class="btn btn-ghost" id="examExitBtn">Thoát (không nộp)</button>
+      <button class="btn btn-primary" id="examSubmitBtn">Nộp bài →</button>
+    </div>
+  </section>
+
+  <!-- EXAM RESULT -->
+  <section class="view" id="view-exam-result">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">Kết quả thi thử</div>
+        <div class="quiz-sub">Xem lại toàn bộ bài làm, kèm đáp án đúng và giải thích.</div>
+      </div>
+    </div>
+    <div id="exam-result-summary"></div>
+    <div id="exam-review-list"></div>
+    <div class="setup-start-row">
+      <button class="btn btn-primary" data-goto="exam-setup">Thi lại đề khác →</button>
+      <button class="btn btn-ghost" data-goto="home">Về trang chủ</button>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="view" id="view-part2">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">Phần II &middot; Câu hỏi ngắn</div>
+        <div class="quiz-sub">30 câu &middot; Nhấn "Xem đáp án" để đối chiếu sau khi tự trả lời</div>
+      </div>
+      <button class="toolbar-btn" id="p2-toggle-all">Hiện tất cả đáp án</button>
+    </div>
+    <div id="p2-list"></div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="view" id="view-part3">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">Phần III &middot; Tự luận</div>
+        <div class="quiz-sub">Dàn ý chi tiết theo từng luận điểm</div>
+      </div>
+    </div>
+    <div id="p3-list"></div>
+  </section>
+
+</div>
+
+<div class="confirm-overlay" id="genericConfirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-title" id="genericConfirmTitle">Xác nhận</div>
+    <div class="confirm-body" id="genericConfirmBody"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="genericConfirmCancel">Hủy</button>
+      <button class="btn btn-primary" id="genericConfirmOk">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<footer>Tài liệu ôn tập tổng hợp &middot; dùng cho mục đích học tập cá nhân.</footer>
+
+<script id="quiz-data" type="application/json">{"part1": [{"n": 1, "q": "Ai là người viết tác phẩm \"Không tưởng\" (Utôpia)?", "a": "Xanh Xi Mông", "b": "Campanenla", "c": "Tômát Morơ", "d": "Uynxtenli", "ans": "C", "note": "Tômát Morơ (Thomas More) viết \"Utopia\" (1516), mở đầu trào lưu CNXH không tưởng thời Phục hưng."}, {"n": 2, "q": "Tác phẩm nào đánh dấu sự ra đời của Chủ nghĩa xã hội khoa học?", "a": "Chống Đuy - Rinh", "b": "Tuyên ngôn của Đảng cộng sản", "c": "Bộ Tư bản", "d": "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán", "ans": "B", "note": "\"Tuyên ngôn của Đảng Cộng sản\" (2/1848) đánh dấu sự ra đời của CNXHKH."}, {"n": 3, "q": "Đâu là giai cấp có lợi ích cơ bản đối lập với lợi ích của giai cấp tư sản?", "a": "Giai cấp nông dân", "b": "Tiểu tư sản", "c": "Tầng lớp trí thức", "d": "Giai cấp công nhân", "ans": "D", "note": "Giai cấp công nhân có lợi ích cơ bản đối lập trực tiếp với giai cấp tư sản (quan hệ bóc lột giá trị thặng dư)."}, {"n": 4, "q": "Chủ nghĩa duy vật lịch sử đã luận giải như thế nào về mặt triết học của lịch sử phát triển chủ nghĩa tư bản?", "a": "Sự sụp đổ của chủ nghĩa tư bản và sự thắng lợi của chủ nghĩa xã hội là tất yếu như nhau", "b": "Chủ nghĩa tư bản là đỉnh cao trong sự phát triển của lịch sử loài người", "c": "Kinh tế tư bản chủ nghĩa phát triển tạo nên lực lượng sản xuất hiện đại", "d": "Giai cấp tư sản là lực lượng xã hội đối đầu trực tiếp với giai cấp công nhân", "ans": "A", "note": "CNDVLS chỉ ra tính tất yếu lịch sử: CNTB sụp đổ và CNXH thắng lợi là tất yếu như nhau."}, {"n": 5, "q": "Đâu là Nhà nước xã hội chủ nghĩa đầu tiên trên thế giới?", "a": "Nhà nước Xô Viết, năm 1917", "b": "Nhà nước XHCN Việt Nam", "c": "Nhà nước Trung Quốc", "d": "Nhà nước XHCN Cuba", "ans": "A", "note": "Nhà nước Xô Viết ra đời sau Cách mạng Tháng Mười Nga năm 1917."}, {"n": 6, "q": "Người lãnh đạo Đảng cộng sản Liên Xô sau khi V.I.Lênin mất (1924) là ai?", "a": "Iosif Vissarionovich Stalin", "b": "Georgy Maksimilianovich Malenkov", "c": "Konstantin Ustinovich Chernenko", "d": "Mikhail Sergeyevich Gorbachov", "ans": "A", "note": "I.V. Stalin lãnh đạo Đảng Cộng sản Liên Xô sau khi Lênin qua đời năm 1924."}, {"n": 7, "q": "Cách mạng Việt Nam diễn ra theo quy luật nào?", "a": "Kiên định mục tiêu chủ nghĩa xã hội", "b": "Tính bạo lực cách mạng", "c": "Độc lập dân tộc gắn với chủ nghĩa xã hội", "d": "Thực hiện thời kỳ quá độ lên chủ nghĩa xã hội", "ans": "C", "note": "Độc lập dân tộc gắn liền với CNXH là quy luật xuyên suốt của cách mạng Việt Nam."}, {"n": 8, "q": "Đâu là giai cấp bị bóc lột giá trị thặng dư trong các nước tư bản?", "a": "Giai cấp nông dân", "b": "Tiểu tư sản", "c": "Tầng lớp trí thức", "d": "Giai cấp công nhân", "ans": "D", "note": "Giai cấp công nhân là giai cấp trực tiếp bị bóc lột giá trị thặng dư trong nền sản xuất TBCN."}, {"n": 9, "q": "Phạm trù nào là phạm trù trung tâm của chủ nghĩa xã hội khoa học?", "a": "Chủ nghĩa xã hội", "b": "Đảng cộng sản", "c": "Sứ mệnh lịch sử của giai cấp công nhân", "d": "Cách mạng xã hội chủ nghĩa", "ans": "C", "note": "Sứ mệnh lịch sử của giai cấp công nhân là phạm trù trung tâm, cơ bản nhất của CNXHKH."}, {"n": 10, "q": "Tổ chức chính trị - xã hội nào sẽ trực tiếp thực thi vấn đề dân chủ?", "a": "Các Đảng phải chính trị", "b": "Nhà nước", "c": "Pháp luật", "d": "Các tổ chức chính trị - xã hội", "ans": "B", "note": "Nhà nước là tổ chức trực tiếp thực thi quyền lực, đảm bảo thực hành dân chủ trong xã hội."}, {"n": 11, "q": "Theo Hiến pháp năm 2013, nước Cộng hoà xã hội chủ nghĩa Việt Nam bao gồm những bộ phận lãnh thổ nào?", "a": "Vùng biển, đất liền, các đảo và hải đảo", "b": "Vùng biển, đất liền, vùng trời và hải đảo", "c": "Đất liền, hải đảo, vùng biển và vùng trời", "d": "Đất liền, hải đảo, vùng biển và vùng trời trên biển", "ans": "C", "note": "Theo Điều 1, Hiến pháp 2013: lãnh thổ gồm đất liền, hải đảo, vùng biển và vùng trời."}, {"n": 12, "q": "Nước ta có bao nhiêu dân tộc cùng chung sống?", "a": "53", "b": "54", "c": "55", "d": "56", "ans": "B", "note": "Việt Nam có 54 dân tộc anh em cùng chung sống (theo Tổng cục Thống kê)."}, {"n": 13, "q": "Yếu tố nào tác động trực tiếp đến việc phát triển nguồn lực con người?", "a": "Phát triển về chính trị", "b": "Phát triển về kinh tế - xã hội", "c": "Phát triển về văn hóa", "d": "Phát triển về giáo dục", "ans": "D", "note": "Giáo dục là yếu tố tác động trực tiếp nhất đến phát triển nguồn lực con người."}, {"n": 14, "q": "\"Dân chủ\" là gì?", "a": "Dân chủ là một hình thức hay hình thái nhà nước", "b": "Dân chủ là một nguyên tắc thực thi quyền lực", "c": "Dân chủ là quyền lực thuộc về nhân dân", "d": "Dân chủ là nhà nước, đảng của nhân dân", "ans": "C", "note": "Theo nghĩa gốc (demos + kratos), dân chủ là quyền lực thuộc về nhân dân — đây là định nghĩa bản chất nhất."}, {"n": 15, "q": "Cách mạng xã hội chủ nghĩa là do giai cấp, tầng lớp nào lãnh đạo?", "a": "Giai cấp công nhân", "b": "Giai cấp nông dân", "c": "Tầng lớp trí thức", "d": "Tầng lớp tiểu tư sản", "ans": "A", "note": "Giai cấp công nhân (thông qua đội tiên phong là Đảng Cộng sản) lãnh đạo cách mạng XHCN."}, {"n": 16, "q": "Tổ chức chính trị lãnh đạo quá trình xây dựng CNXH ở Trung Quốc hiện nay là tổ chức nào?", "a": "Cộng hoà Nhân dân Trung Hoa", "b": "Quốc vụ viện Trung Quốc", "c": "Quân ủy Trung Quốc", "d": "Đảng Cộng sản Trung Quốc", "ans": "D", "note": "Đảng Cộng sản Trung Quốc là lực lượng lãnh đạo duy nhất công cuộc xây dựng CNXH ở Trung Quốc."}, {"n": 17, "q": "Quy luật chung, phổ biến cho sự ra đời Đảng cộng sản theo quan điểm của V.I.Lênin là gì?", "a": "Là sự kết hợp giữa chủ nghĩa Mác - Lênin và phong trào công nhân", "b": "Là sự kết hợp giữa chủ nghĩa Mác - Lênin và phong trào công nhân với phong trào yêu nước chân chính", "c": "Là sự phát triển của phong trào công nhân và chủ nghĩa xã hội", "d": "Là theo chủ nghĩa Mác – Lênin và chủ nghĩa xã hội", "ans": "A", "note": "Theo Lênin, quy luật chung, phổ biến là sự kết hợp giữa chủ nghĩa Mác và phong trào công nhân (riêng ở Việt Nam có thêm yếu tố phong trào yêu nước — nhưng câu hỏi hỏi quy luật chung phổ biến theo Lênin)."}, {"n": 18, "q": "Bản chất của nhà nước xã hội chủ nghĩa về mặt chính trị là:", "a": "Mang bản chất của giai cấp công nhân với tư cách là giai cấp có lợi ích chung phù hợp với lợi ích của quần chúng nhân dân", "b": "Mang bản chất của quần chúng nhân dân và chế độ xã hội chủ nghĩa", "c": "Mang bản chất của giai cấp tư sản và quần chúng nhân dân", "d": "Mang bản chất của giai cấp thống trị và quần chúng nhân dân", "ans": "A", "note": "Nhà nước XHCN mang bản chất giai cấp công nhân, có lợi ích thống nhất với nhân dân lao động."}, {"n": 19, "q": "Dân chủ xã hội chủ nghĩa được hình thành bắt đầu bởi sự kiện lịch sử nào?", "a": "Thắng lợi của cách mạng Trung Quốc năm 1939", "b": "Cách mạng tháng Mười Nga thành công và sự ra đời của nhà nước XHCN đầu tiên (1917)", "c": "Sự hình thành và phát triển của hệ thống xã hội chủ nghĩa ở Liên Xô và Đông Âu", "d": "Thực tiễn đấu tranh giai cấp ở Pháp và công xã Paris 1817", "ans": "B", "note": "Dân chủ XHCN hình thành từ khi Cách mạng Tháng Mười Nga thành công (1917), khai sinh nhà nước XHCN đầu tiên."}, {"n": 20, "q": "Giai cấp công nhân hiện đại đã có những khác biệt nào so với giai cấp công nhân thế kỷ 19?", "a": "Công nhân có xu hướng trí tuệ hóa, có tính toàn cầu hóa, gia tăng nhanh về số lượng và chất lượng", "b": "Công nhân đã trở thành một phần của lực lượng sản xuất hiện đại, có tính toàn cầu hóa", "c": "Gia tăng nhanh về số lượng và chất lượng", "d": "Công nhân có xu hướng trí tuệ hóa, gia tăng nhanh về số lượng, chất lượng và trở thành một phần của lực lượng sản xuất hiện đại, có tính toàn cầu hóa", "ans": "D", "note": "Đáp án D tổng hợp đầy đủ nhất các đặc điểm mới của giai cấp công nhân hiện đại."}, {"n": 21, "q": "Giai cấp công nhân ở các nước tư bản chủ nghĩa và xã hội chủ nghĩa có điểm khác biệt cơ bản nào?", "a": "Quan hệ sở hữu đối với tư liệu sản xuất chủ yếu", "b": "Phương thức lao động và phương thức sản xuất", "c": "Nguồn gốc xuất thân của giai cấp công nhân", "d": "Sản phẩm lao động do giai cấp công nhân làm ra", "ans": "A", "note": "Ở nước TBCN, công nhân không có tư liệu sản xuất; ở nước XHCN, công nhân cùng nhân dân làm chủ tư liệu sản xuất — đây là khác biệt cơ bản nhất."}, {"n": 22, "q": "Chế độ dân chủ nhân dân ở Việt Nam được xác lập vào năm nào?", "a": "Sau khi thành lập Đảng cộng sản Việt Nam 1930", "b": "Sau cách mạng Tháng Tám 1945", "c": "Sau chiến thắng Điện Biên Phủ 1954", "d": "Sau thắng lợi mùa xuân 1975", "ans": "B", "note": "Chế độ dân chủ nhân dân được xác lập sau thắng lợi Cách mạng Tháng Tám 1945."}, {"n": 23, "q": "Thế giới quan tôn giáo thuộc vào loại hình thế giới quan nào?", "a": "Thế giới quan duy vật siêu hình", "b": "Thế giới quan duy vật biện chứng", "c": "Thế giới quan duy tâm", "d": "Thế giới quan duy danh", "ans": "C", "note": "Tôn giáo dựa trên niềm tin vào lực lượng siêu nhiên, thuộc thế giới quan duy tâm."}, {"n": 24, "q": "Nội dung cốt lõi của công tác tôn giáo ở Việt Nam là gì?", "a": "Đoàn kết tôn giáo tất cả vì mục tiêu xây dựng thành công CNXH ở Việt Nam", "b": "Sự bình đẳng của các tôn giáo tất cả vì mục tiêu xây dựng thành công CNXH ở Việt Nam", "c": "Tự do tín ngưỡng, tôn giáo tất cả vì mục tiêu xây dựng thành công CNXH ở Việt Nam", "d": "Vận động quần chúng tất cả vì mục tiêu xây dựng thành công CNXH ở Việt Nam", "ans": "A", "note": "Đoàn kết tôn giáo là nội dung cốt lõi trong công tác tôn giáo của Đảng, Nhà nước ta."}, {"n": 25, "q": "Vì sao giai cấp công nhân đảm nhận sứ mệnh lịch sử về mặt chính trị là xóa bỏ nhà nước tư sản và xây dựng nhà nước xã hội chủ nghĩa?", "a": "Vì đây là giai cấp bị bóc lột giá trị thặng dư trong nền sản xuất TBCN", "b": "Vì giai cấp công nhân thực hiện quá trình sản xuất công nghiệp", "c": "Vì giai cấp công nhân chiếm số đông trong xã hội tư bản", "d": "Vì giai cấp công nhân có lợi ích thống nhất với lợi ích của giai cấp nông dân", "ans": "A", "note": "Vì bị bóc lột giá trị thặng dư nên GCCN có lợi ích đối kháng trực tiếp với giai cấp tư sản, từ đó có động lực và sứ mệnh xóa bỏ nhà nước tư sản."}, {"n": 26, "q": "Phong trào xây dựng gia đình văn hóa ở Việt Nam được thực hiện từ lúc nào?", "a": "Những năm 60 của thế kỷ XX", "b": "Đầu thế kỷ XXI", "c": "Sau Đại hội Đảng lần thứ IX", "d": "Sau Đại hội Đảng lần thứ VI", "ans": "D", "note": "Phong trào xây dựng gia đình văn hóa được đẩy mạnh từ sau Đại hội Đảng lần VI (Đổi mới, 1986)."}, {"n": 27, "q": "Quan hệ phân phối sản phẩm lao động trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam được thực hiện như thế nào?", "a": "Thực hiện nhiều hình thức phân phối hướng đến đảm bảo công bằng xã hội trong sử dụng các nguồn lực kinh tế", "b": "Phân phối theo lao động và hiệu quả kinh tế là hình thức phân phối chủ yếu", "c": "Phân phối theo phúc lợi xã hội là hình thức phân phối chủ yếu", "d": "Thực hiện nhiều hình thức phân phối hướng đến đảm bảo công bằng xã hội, trong đó phân phối theo lao động và hiệu quả kinh tế là hình thức phân phối chủ yếu", "ans": "D", "note": "Đáp án D là đầy đủ và chính xác nhất, kết hợp nhiều hình thức phân phối với phân phối theo lao động là chủ yếu."}, {"n": 28, "q": "Tổ chức nào đóng vai trò trụ cột trong hệ thống chính trị ở Việt Nam hiện nay?", "a": "Đảng cộng sản Việt Nam", "b": "Nhà nước xã hội chủ nghĩa", "c": "Mặt trận Tổ quốc Việt Nam", "d": "Các đoàn thể nhân dân", "ans": "B", "note": "Nhà nước XHCN là trụ cột trong hệ thống chính trị, thực thi quyền lực nhà nước; Đảng giữ vai trò lãnh đạo."}, {"n": 29, "q": "Công xã Paris 1871 – Nhà nước kiểu mới của giai cấp vô sản tồn tại trong bao nhiêu ngày?", "a": "70 ngày", "b": "71 ngày", "c": "72 ngày", "d": "73 ngày", "ans": "C", "note": "Công xã Paris tồn tại từ 18/3 đến 28/5/1871, tức 72 ngày."}, {"n": 30, "q": "\"Chủ nghĩa xã hội thế kỷ XXI\" là triết lý phát triển được ở đâu?", "a": "Châu Mỹ Latinh", "b": "Bắc Mỹ", "c": "Tây Âu", "d": "Liên Xô cũ", "ans": "A", "note": "\"CNXH thế kỷ XXI\" là triết lý phát triển ở khu vực Mỹ Latinh (Venezuela, Bolivia...)."}, {"n": 31, "q": "Chủ trương xây dựng Nhà nước pháp quyền của dân, do dân và vì dân là chủ trương của ai?", "a": "C.Mác", "b": "Ph.Ăngghen", "c": "V.I.Lênin", "d": "Hồ Chí Minh và Đảng Cộng sản Việt Nam", "ans": "D", "note": "Đây là chủ trương của Hồ Chí Minh và Đảng Cộng sản Việt Nam, vận dụng sáng tạo lý luận Mác - Lênin vào điều kiện Việt Nam."}, {"n": 32, "q": "Nền tảng tư tưởng và kim chỉ nam cho hành động của hệ thống chính trị Việt Nam là:", "a": "Chủ nghĩa Mác và tư tưởng Hồ Chí Minh", "b": "Tư tưởng Hồ Chí Minh", "c": "Chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh", "d": "Hồ Chí Minh và Đảng Cộng sản Việt Nam", "ans": "C", "note": "Chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh là nền tảng tư tưởng, kim chỉ nam cho hành động của Đảng và hệ thống chính trị Việt Nam."}, {"n": 33, "q": "Người kế tục xuất sắc sự nghiệp cách mạng và khoa học của C.Mác và Ph.Ănghen là ai?", "a": "V.I.Lênin", "b": "I.V.Stalin", "c": "I.M.Kant", "d": "Heghen", "ans": "A", "note": "V.I. Lênin là người kế tục xuất sắc, phát triển sáng tạo chủ nghĩa Mác trong điều kiện lịch sử mới."}, {"n": 34, "q": "Theo nghĩa hẹp, chủ nghĩa xã hội khoa học là gì?", "a": "Toàn bộ hệ tư tưởng của chủ nghĩa Mác-Lênin", "b": "Một trong ba bộ phận hợp thành chủ nghĩa Mác-Lênin", "c": "Lý luận về đấu tranh giai cấp", "d": "Học thuyết về nhà nước pháp quyền xã hội chủ nghĩa", "ans": "B", "note": "Theo nghĩa hẹp, CNXHKH là một trong ba bộ phận hợp thành chủ nghĩa Mác-Lênin (cùng với Triết học và Kinh tế chính trị học)."}, {"n": 35, "q": "Đâu là nguồn gốc lý luận trực tiếp ra đời Chủ nghĩa xã hội khoa học?", "a": "Triết học cổ điển Đức", "b": "Kinh tế chính trị học cổ điển Anh", "c": "Chủ nghĩa xã hội không tưởng Pháp", "d": "Chủ nghĩa dân tộc", "ans": "C", "note": "Chủ nghĩa xã hội không tưởng - phê phán Pháp (Xanh Ximông, Phuriê, Ô-oen) là nguồn gốc lý luận trực tiếp của CNXHKH."}, {"n": 36, "q": "Nguyên nhân kinh tế - xã hội cho sự ra đời của tôn giáo là gì?", "a": "Sự bất lực, yếu đuối của con người trước những hiện tượng của tự nhiên", "b": "Sự xuất hiện giai cấp cùng những phân hóa, đối kháng, bất công... là điều không thể giải thích được", "c": "Sự giới hạn trong nhận thức của con người trước tự nhiên, xã hội và chính bản thân mình", "d": "Sự sợ hãi trước những hiện tượng tự nhiên, xã hội...", "ans": "B", "note": "Nguyên nhân kinh tế - xã hội: sự phân hóa giai cấp, áp bức, bất công mà con người bất lực, phải tìm đến sức mạnh siêu nhiên để lý giải và an ủi."}, {"n": 37, "q": "Đâu là quan điểm của Chủ nghĩa Mác – Lênin về bản chất của tôn giáo?", "a": "Tôn giáo là một hiện tượng xã hội - văn hóa do con người sáng tạo ra", "b": "Tôn giáo là một hiện tượng xuất hiện do con người cảm thấy bất lực trước bất công", "c": "Tôn giáo là một hiện tượng xuất hiện do giới hạn trong nhận thức của con người", "d": "Tôn giáo là một hiện tượng xuất hiện do sự sợ hãi của con người", "ans": "A", "note": "Chủ nghĩa Mác - Lênin khẳng định tôn giáo là hiện tượng xã hội - văn hóa do con người sáng tạo ra (quan điểm duy vật, khác các quan điểm duy tâm)."}, {"n": 38, "q": "Quá độ từ chủ nghĩa tư bản lên chủ nghĩa xã hội trải qua những hình thức nào?", "a": "Trực tiếp và gián tiếp", "b": "Tiệm tiến và trực tiếp", "c": "Trực tiếp và tiếp biến", "d": "Tiệm tiến và gián tiếp", "ans": "A", "note": "Có hai hình thức quá độ: trực tiếp (từ CNTB phát triển lên CNXH) và gián tiếp (từ xã hội tiền TBCN, bỏ qua CNTB, lên CNXH)."}, {"n": 39, "q": "V.I.Lênin đã phát triển sáng tạo Chủ nghĩa xã hội khoa học trong bối cảnh nào?", "a": "Chủ nghĩa tư bản đang trong giai đoạn tự do cạnh tranh", "b": "Chủ nghĩa tư bản đã chuyển sang giai đoạn đế quốc chủ nghĩa", "c": "Chủ nghĩa xã hội đã trở thành một hệ thống trên thế giới", "d": "Các cuộc cách mạng tư sản đang nổ ra mạnh mẽ ở châu Âu", "ans": "B", "note": "Lênin phát triển CNXHKH khi CNTB đã chuyển sang giai đoạn đế quốc chủ nghĩa (cuối XIX - đầu XX)."}, {"n": 40, "q": "Xã hội mà Việt Nam hướng đến trong quá trình xây dựng chủ nghĩa xã hội là một xã hội như thế nào?", "a": "Đó là một xã hội \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh\"", "b": "Đó là một xã hội có sự phát triển công nghiệp hiện đại, thu nhập trung bình cao", "c": "Đó là một xã hội có tốc độ phát triển cao, thu nhập cao", "d": "Đó là một xã hội bảo đảm dân chủ, công bằng văn minh cho nhân dân", "ans": "A", "note": "\"Dân giàu, nước mạnh, dân chủ, công bằng, văn minh\" là mục tiêu tổng quát của công cuộc xây dựng CNXH ở Việt Nam."}, {"n": 41, "q": "Quá độ lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa ở Việt Nam là bỏ qua những yếu tố nào?", "a": "Bỏ qua sự thống trị về mặt kinh tế và chính trị của chủ nghĩa tư bản", "b": "Bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa", "c": "Bỏ qua sự áp bức bốc lột và những thành tựu khoa học kỹ thuật của chủ nghĩa tư bản", "d": "Bỏ qua giai đoạn phát triển cao của chủ nghĩa tư bản", "ans": "B", "note": "Đảng ta xác định: bỏ qua việc xác lập vị trí thống trị của QHSX và KTTT TBCN, nhưng vẫn kế thừa thành tựu khoa học - công nghệ của CNTB."}, {"n": 42, "q": "Mục tiêu về kinh tế của Việt Nam đến năm 2045 là:", "a": "Là nước đang phát triển, có công nghiệp theo hướng hiện đại, vượt qua mức thu nhập trung bình thấp", "b": "Là nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao", "c": "Trở thành nước phát triển, thu nhập cao", "d": "Trở thành nước phát triển, vượt qua mức thu nhập trung bình thấp", "ans": "C", "note": "Theo Văn kiện ĐH XIII: đến 2045 Việt Nam trở thành nước phát triển, thu nhập cao (A là mục tiêu 2025, B là mục tiêu 2030)."}, {"n": 43, "q": "Đâu là đội tiên phong của giai cấp công nhân?", "a": "Nhà nước xã hội chủ nghĩa", "b": "Đảng cộng sản", "c": "Tổ chức Công Đoàn", "d": "Quốc tế III", "ans": "B", "note": "Đảng Cộng sản là đội tiên phong, bộ tham mưu chiến đấu của giai cấp công nhân."}, {"n": 44, "q": "Hình thức quá độ trực tiếp lên chủ nghĩa xã hội được áp dụng đối với những nước nào?", "a": "Các nước có Đảng cộng sản lãnh đạo", "b": "Các nước chủ nghĩa tư bản phát triển", "c": "Các nước đã tiến hành cách mạng vô sản thành công", "d": "Các nước chưa trải qua giai đoạn phát triển chủ nghĩa tư bản", "ans": "C", "note": "Quá độ trực tiếp áp dụng cho các nước tư bản phát triển đã tiến hành cách mạng vô sản thành công, đi thẳng lên CNXH."}, {"n": 45, "q": "Nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam hoạt động trên cơ sở nào?", "a": "Quyền lực của Quốc hội", "b": "Sự hiểu biết pháp luật của nhân dân", "c": "Hiến pháp và pháp luật", "d": "Sự làm chủ của nhân dân", "ans": "C", "note": "Nhà nước pháp quyền XHCN Việt Nam hoạt động trên cơ sở Hiến pháp và pháp luật, thượng tôn pháp luật."}, {"n": 46, "q": "Nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam do tổ chức nào lãnh đạo?", "a": "Đảng cộng sản Việt Nam", "b": "Quốc Hội Việt Nam", "c": "Mặt trận Tổ quốc Việt Nam", "d": "Liên đoàn Lao động Việt Nam", "ans": "A", "note": "Đảng Cộng sản Việt Nam lãnh đạo Nhà nước pháp quyền XHCN Việt Nam."}, {"n": 47, "q": "Đâu là những đặc trưng đặc biệt của giai cấp công nhân?", "a": "Tinh thần đoàn kết và khả năng tạo ra của cải vật chất", "b": "Giai cấp có địa vị chính trị - xã hội trong CNTB", "c": "Có tính tổ chức, kỷ luật lao động và tâm lý lao động công nghiệp", "d": "Giai cấp giữ vai trò quản lý cao cấp trong sản xuất TBCN", "ans": "C", "note": "Tính tổ chức, kỷ luật lao động, tâm lý lao động công nghiệp là đặc trưng nổi bật gắn với nền sản xuất đại công nghiệp của GCCN."}, {"n": 48, "q": "Xét ở góc độ kinh tế, tại sao giai cấp công nhân cần tiến hành liên minh với các giai tầng xã hội khác?", "a": "Tạo sức mạnh tổng hợp đảm bảo cho sự thắng lợi của cách mạng xã hội chủ nghĩa", "b": "Điều hòa mâu thuẫn về lợi ích giữa giai cấp công nhân với các giai tầng xã hội khác", "c": "Đẩy mạnh công nghiệp hóa, hiện đại hóa, xây dựng nền tảng vật chất – kỹ thuật cần thiết cho chủ nghĩa xã hội", "d": "Thực hiện lợi ích kinh tế của giai cấp công nhân, thực hiện thành công quá trình xây dựng chủ nghĩa xã hội", "ans": "C", "note": "Góc độ kinh tế: liên minh nhằm đẩy mạnh CNH-HĐH, xây dựng nền tảng vật chất - kỹ thuật cho CNXH."}, {"n": 49, "q": "Xét ở góc độ chính trị, tại sao giai cấp công nhân cần tiến hành liên minh với các giai tầng xã hội khác?", "a": "Tạo sức mạnh tổng hợp đảm bảo cho sự thắng lợi của cách mạng xã hội chủ nghĩa", "b": "Điều hòa mâu thuẫn về lợi ích giữa giai cấp công nhân với các giai tầng xã hội khác", "c": "Đẩy mạnh công nghiệp hóa, hiện đại hóa, xây dựng nền tảng vật chất – kỹ thuật cần thiết cho chủ nghĩa xã hội", "d": "Thực hiện lợi ích kinh tế của giai cấp công nhân, thực hiện thành công quá trình xây dựng chủ nghĩa xã hội", "ans": "A", "note": "Góc độ chính trị: liên minh nhằm tạo sức mạnh tổng hợp, đảm bảo thắng lợi của cách mạng XHCN."}, {"n": 50, "q": "Khối đại đoàn kết dân tộc ở Việt Nam được xây dựng trên nền tảng nào?", "a": "Sự phát triển kinh tế thị trường định hướng xã hội chủ nghĩa", "b": "Liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức do Đảng lãnh đạo", "c": "Thực hiện thành công chủ nghĩa xã hội ở Việt Nam", "d": "Đoàn kết, tôn trọng lẫn nhau giữa các dân tộc – tộc người", "ans": "B", "note": "Liên minh công - nông - trí dưới sự lãnh đạo của Đảng là nền tảng của khối đại đoàn kết toàn dân tộc."}, {"n": 51, "q": "Xu hướng phát triển của cơ cấu xã hội – giai cấp ở Việt Nam thời kỳ quá độ mang tính đa dạng và thống nhất chủ yếu do yếu tố nào quyết định?", "a": "Do trình độ phát triển không đồng đều", "b": "Do sự phát triển của nền kinh tế nhiều thành phần định hướng XHCN", "c": "Do lợi ích của các giai cấp, tầng lớp", "d": "Do sự điều tiết của Nhà nước", "ans": "B", "note": "Nền kinh tế nhiều thành phần định hướng XHCN là yếu tố quyết định tính đa dạng, thống nhất của cơ cấu xã hội - giai cấp."}, {"n": 52, "q": "Đâu là điểm khác biệt của Nhà nước pháp quyền xã hội chủ nghĩa Việt Nam so với các nhà nước pháp quyền khác?", "a": "Thực hành trên cơ sở dân biết, dân bàn, dân làm, dân kiểm tra", "b": "Mang bản chất giai cấp công nhân; phục vụ lợi ích cho nhân dân", "c": "Quyền dân chủ của nhân dân được thực hành rộng rãi", "d": "Dân có quyền bầu cử và bãi miễn đại biểu", "ans": "B", "note": "Điểm khác biệt căn bản: NNPQ XHCN Việt Nam mang bản chất giai cấp công nhân, phục vụ lợi ích nhân dân, khác các NNPQ tư sản."}, {"n": 53, "q": "Mốc thời gian nào Việt Nam chính thức bình thường hóa quan hệ với Hoa Kỳ, hoàn thành việc phá thế bị bao vây cấm vận?", "a": "Năm 1975", "b": "Năm 2007", "c": "Năm 1995", "d": "Năm 1991", "ans": "C", "note": "Việt Nam và Hoa Kỳ chính thức bình thường hóa quan hệ ngoại giao năm 1995."}, {"n": 54, "q": "Sắp xếp các hình thức cộng đồng từ thấp đến cao.", "a": "Thị tộc, bộ lạc, dân tộc, bộ tộc", "b": "Bộ tộc, bộ lạc, thị tộc, dân tộc", "c": "Bộ lạc, bộ tộc, thị tộc, dân tộc", "d": "Thị tộc, bộ lạc, bộ tộc, dân tộc", "ans": "D", "note": "Trình tự phát triển: thị tộc → bộ lạc → bộ tộc → dân tộc."}, {"n": 55, "q": "Quan hệ nào là mối quan hệ tự nhiên, là yếu tố mạnh mẽ nhất gắn kết các thành viên trong gia đình với nhau?", "a": "Quan hệ hôn nhân", "b": "Quan hệ huyết thống", "c": "Quan hệ dòng tộc", "d": "Quan hệ nuôi dưỡng", "ans": "B", "note": "Quan hệ huyết thống là quan hệ tự nhiên, gắn kết bền chặt nhất giữa các thành viên trong gia đình."}, {"n": 56, "q": "Yếu tố cơ bản thể hiện chủ quyền của một dân tộc trong tương quan với quốc gia dân tộc khác là:", "a": "Có chung một vùng lãnh thổ ổn định", "b": "Có chung một phương thức sinh hoạt kinh tế", "c": "Có chung ngôn ngữ làm công cụ giao tiếp", "d": "Có chung một nhà nước (nhà nước dân tộc)", "ans": "D", "note": "Có chung một nhà nước là yếu tố thể hiện chủ quyền quốc gia dân tộc rõ nhất trong quan hệ quốc tế."}, {"n": 57, "q": "Trong quá trình toàn cầu hóa, yếu tố mạnh nhất để phân định ranh giới giữa các quốc gia dân tộc là gì?", "a": "Lãnh thổ ổn định của các dân tộc quốc gia", "b": "Phương thức sinh hoạt kinh tế của các quốc gia", "c": "Dấu ấn văn hóa của các quốc gia dân tộc", "d": "Có chung một nhà nước (nhà nước dân tộc)", "ans": "A", "note": "Lãnh thổ (biên giới quốc gia) là yếu tố mạnh nhất, rõ ràng nhất phân định ranh giới giữa các quốc gia trong toàn cầu hóa."}, {"n": 58, "q": "Đâu là tiêu chí cơ bản để phân biệt các tộc người khác nhau?", "a": "Cộng đồng về ngôn ngữ", "b": "Cộng đồng về văn hóa", "c": "Cộng đồng về kinh tế", "d": "Ý thức tự giác tộc người", "ans": "A", "note": "Ngôn ngữ là tiêu chí cơ bản, dễ nhận diện nhất để phân biệt các tộc người."}, {"n": 59, "q": "Trách nhiệm nuôi dưỡng, dạy dỗ con cái trở thành người có ích cho gia đình, cộng đồng và xã hội là thuộc về chức năng nào của gia đình?", "a": "Chức năng tái sản xuất ra con người", "b": "Chức năng nuôi dưỡng, giáo dục", "c": "Chức năng kinh tế và tổ chức tiêu dùng", "d": "Chức năng thỏa mãn nhu cầu sinh lý, duy trì tình cảm gia đình", "ans": "B", "note": "Nuôi dưỡng, dạy dỗ con cái là nội dung của chức năng giáo dục (xã hội hóa) của gia đình."}, {"n": 60, "q": "Đâu là giai cấp giữ vai trò lãnh đạo trong cơ cấu xã hội – giai cấp ở Việt Nam hiện nay?", "a": "Giai cấp công nhân Việt Nam", "b": "Giai cấp nông dân Việt Nam", "c": "Tầng lớp trí thức Việt Nam", "d": "Tầng lớp doanh nhân Việt Nam", "ans": "A", "note": "Giai cấp công nhân Việt Nam (thông qua Đảng) giữ vai trò lãnh đạo cách mạng và cơ cấu xã hội - giai cấp."}, {"n": 61, "q": "Nhiệm vụ trung tâm về mặt kinh tế của thời kỳ quá độ lên CNXH ở Việt Nam hiện nay là gì?", "a": "Thực hiện thành công thời kỳ quá độ lên CNXH", "b": "Phát triển kinh tế, tiến hành thành công công nghiệp hóa, hiện đại hóa", "c": "Xây dựng nhà nước pháp quyền XHCN, thực hiện thành công thời kỳ quá độ lên CNXH", "d": "Xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc", "ans": "B", "note": "Phát triển kinh tế, CNH-HĐH là nhiệm vụ trung tâm về kinh tế trong thời kỳ quá độ."}, {"n": 62, "q": "Đâu là mô hình chính trị và cơ chế vận hành tổng quát của quá trình xây dựng CNXH ở Việt Nam?", "a": "Vì lợi ích của nhân dân, lấy hạnh phúc của nhân dân làm mục tiêu phấn đấu", "b": "Chú trọng công tác xây dựng, chỉnh đốn Đảng", "c": "Phát triển nền kinh tế thị trường định hướng xã hội chủ nghĩa", "d": "Đảng lãnh đạo, Nhà nước quản lý và nhân dân làm chủ", "ans": "D", "note": "\"Đảng lãnh đạo, Nhà nước quản lý, nhân dân làm chủ\" là cơ chế vận hành tổng quát của hệ thống chính trị Việt Nam."}, {"n": 63, "q": "Giai đoạn thấp của hình thái kinh tế - xã hội CNCS còn gọi là gì?", "a": "Thời kỳ quá độ", "b": "CNCS hoàn chỉnh", "c": "Tiền chủ nghĩa cộng sản", "d": "Chủ nghĩa xã hội", "ans": "D", "note": "Giai đoạn thấp của hình thái KT-XH cộng sản chủ nghĩa được gọi là chủ nghĩa xã hội."}, {"n": 64, "q": "Sự kiện lịch sử nào đánh dấu sự ra đời của nước Việt Nam Dân chủ Cộng hòa?", "a": "Đại hội đại biểu toàn quốc lần thứ II của Đảng (1951)", "b": "Hiến pháp năm 1980", "c": "Hiệp định Genève (1954)", "d": "Cách mạng Tháng Tám thành công và Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập (2/9/1945)", "ans": "D", "note": "Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa."}, {"n": 65, "q": "Sứ mệnh lịch sử của giai cấp công nhân do yếu tố khách quan nào quy định?", "a": "Địa vị kinh tế - xã hội và đặc điểm chính trị - xã hội", "b": "Do sự phát triển của nền đại công nghiệp", "c": "Do sự phát triển và bóc lột của giai cấp tư sản", "d": "Do sự phát triển của sản xuất tư bản chủ nghĩa", "ans": "A", "note": "Địa vị kinh tế - xã hội (gắn với lực lượng sản xuất tiên tiến) và đặc điểm chính trị - xã hội (tính tổ chức, kỷ luật, tinh thần cách mạng triệt để) quy định sứ mệnh lịch sử của GCCN."}, {"n": 66, "q": "Vì sao tôn giáo là một phạm trù lịch sử?", "a": "Nó ra đời, tồn tại và biến đổi trong một giai đoạn nhất định của lịch sử xã hội loài người", "b": "Nó là sản phẩm của con người và nó ảnh hưởng đến đời sống tinh thần của con người", "c": "Nó có ảnh hưởng đến sự phát triển của đời sống vật chất", "d": "Vì tôn giáo là sản phẩm của sự phát triển về nhận thức của con người", "ans": "A", "note": "Tôn giáo ra đời, tồn tại và biến đổi trong một giai đoạn lịch sử nhất định, sẽ mất đi khi điều kiện tồn tại của nó không còn — đó là tính lịch sử."}, {"n": 67, "q": "Đâu là yếu tố gây trở ngại đối với quá trình thực hiện dân chủ ở nước ta trong giai đoạn hiện nay?", "a": "Âm mưu \"diễn biến hòa bình\", gây bạo loạn, lật đổ", "b": "Âm mưu thực hiện \"cách mạng màu\" của các thế lực thù địch", "c": "Vấn đề tự diễn biến, tự chuyển hóa", "d": "Cả 3 đáp án trên", "ans": "D", "note": "Cả ba yếu tố (diễn biến hòa bình, cách mạng màu, tự diễn biến - tự chuyển hóa) đều là trở ngại đối với thực hiện dân chủ ở Việt Nam hiện nay."}, {"n": 68, "q": "Phương châm thực hiện dân chủ ở cơ sở được quy định trong Luật dân chủ cơ sở 2022 bao gồm những thành tố nào?", "a": "Dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng", "b": "Dân biết, dân bàn, dân làm, dân kiểm tra", "c": "Dân biết, dân bàn, dân thụ hưởng", "d": "Dân biết, dân bàn, dân làm, dân giám sát, dân thụ hưởng", "ans": "A", "note": "Luật Thực hiện dân chủ ở cơ sở 2022 bổ sung đầy đủ 6 thành tố: dân biết, dân bàn, dân làm, dân kiểm tra, dân giám sát, dân thụ hưởng."}, {"n": 69, "q": "Vì sao trong giai đoạn hiện nay Việt Nam tiếp tục mở rộng và phát huy khối đại đoàn kết dân tộc?", "a": "Để thực hiện thành công các nhiệm vụ trên lĩnh vực chính trị, kinh tế, văn hóa – tư tưởng", "b": "Phát huy sức mạnh của mọi giai cấp, mọi tầng lớp nhân dân, mọi thành phần dân tộc, tôn giáo cho công cuộc đổi mới, xây dựng và bảo vệ tổ quốc", "c": "Giữ vững và tăng cường vai trò lãnh đạo của giai cấp công nhân Việt Nam và Đảng cộng sản Việt Nam", "d": "Đảm bảo phát triển kinh tế gắn liền với lợi ích của các giai tầng, xã hội", "ans": "B", "note": "Mục đích cơ bản nhất: phát huy sức mạnh tổng hợp của mọi giai tầng, dân tộc, tôn giáo cho đổi mới, xây dựng và bảo vệ Tổ quốc."}, {"n": 70, "q": "Đâu là nền tảng cho việc hoàn thiện pháp luật về bầu cử?", "a": "Cương lĩnh", "b": "Đường lối", "c": "Pháp luật", "d": "Hiến pháp", "ans": "D", "note": "Hiến pháp là văn bản pháp lý gốc, nền tảng để xây dựng và hoàn thiện các luật cụ thể như Luật Bầu cử."}, {"n": 71, "q": "Sự ra đời và phát triển của giai cấp công nhân hiện đại gắn liền với điều kiện kinh tế - xã hội nào?", "a": "Sự mở rộng của sản xuất công nghiệp", "b": "Công trường thủ công phát triển", "c": "Sự ra đời của động cơ hơi nước", "d": "Sự phát triển của sản xuất thủ công nghiệp", "ans": "A", "note": "Sự mở rộng, phát triển của nền sản xuất công nghiệp gắn liền trực tiếp với sự ra đời và phát triển của giai cấp công nhân hiện đại."}, {"n": 72, "q": "Nội dung cơ bản nhất mà nhờ đó chủ nghĩa xã hội từ không tưởng trở thành khoa học?", "a": "Phát hiện ra giai cấp công nhân là lực lượng xã hội có thể thủ tiêu CNTB, xây dựng CNXH", "b": "Phản ánh đúng khát vọng của nhân dân lao động bị áp bức", "c": "Lên án mạnh mẽ chủ nghĩa tư bản", "d": "Chỉ ra sự cần thiết phải thay thế chủ nghĩa tư bản bằng chủ nghĩa xã hội", "ans": "A", "note": "Phát hiện giai cấp công nhân là lực lượng xã hội có sứ mệnh lịch sử xóa bỏ CNTB, xây dựng CNXH là nội dung cốt lõi biến CNXH từ không tưởng thành khoa học."}, {"n": 73, "q": "Biểu tượng \"Búa - Liềm\" trên Đảng kỳ của Đảng cộng sản có ý nghĩa gì?", "a": "Sự lãnh đạo của Đảng cộng sản", "b": "Sự thống nhất lợi ích giữa các giai cấp", "c": "Sự đoàn kết, thống nhất của hai giai cấp công nhân và nông dân", "d": "Liên kết để phát triển kinh tế bền vững", "ans": "C", "note": "Búa (công nhân) và Liềm (nông dân) biểu tượng cho sự đoàn kết, liên minh giữa hai giai cấp công nhân và nông dân."}, {"n": 74, "q": "Trong xã hội có giai cấp, cơ cấu nào có vị trí quyết định nhất, chi phối các loại hình cơ cấu xã hội khác?", "a": "Cơ cấu xã hội - nghề nghiệp", "b": "Cơ cấu xã hội - dân số", "c": "Cơ cấu xã hội - dân tộc", "d": "Cơ cấu xã hội - giai cấp", "ans": "D", "note": "Cơ cấu xã hội - giai cấp có vị trí quyết định nhất, chi phối các loại hình cơ cấu xã hội khác trong xã hội có giai cấp."}, {"n": 75, "q": "Trong các nội dung của quyền dân tộc tự quyết thì nội dung nào được coi là cơ bản nhất, tiên quyết nhất?", "a": "Tự quyết về chính trị", "b": "Tự quyết về kinh tế", "c": "Tự quyết về văn hoá", "d": "Tự quyết về lãnh thổ", "ans": "A", "note": "Tự quyết về chính trị (quyền tự quyết định vận mệnh chính trị, hình thức nhà nước) là nội dung cơ bản, tiên quyết nhất."}, {"n": 76, "q": "Đâu là điều kiện tiên quyết để xây dựng thành công nền dân chủ xã hội chủ nghĩa ở Việt Nam?", "a": "Xây dựng Đảng cộng sản Việt Nam trong sạch, vững mạnh", "b": "Xây dựng nhà nước pháp quyền XHCN vững mạnh", "c": "Củng cố vai trò, chức năng của Mặt trận Tổ quốc Việt Nam", "d": "Tăng cường vai trò của các tổ chức chính trị - xã hội", "ans": "A", "note": "Xây dựng Đảng trong sạch, vững mạnh là điều kiện tiên quyết, vì Đảng là lực lượng lãnh đạo toàn bộ sự nghiệp xây dựng CNXH và nền dân chủ."}, {"n": 77, "q": "\"Đoàn kết, đoàn kết, đại đoàn kết; Thành công, thành công, đại thành công\" là câu nói nổi tiếng của lãnh tụ nào?", "a": "Chủ tịch Hồ Chí Minh", "b": "Tổng bí thư Trần Phú", "c": "Tổng bí thư Nguyễn Phú Trọng", "d": "Chủ tịch Tôn Đức Thắng", "ans": "A", "note": "Đây là câu nói nổi tiếng của Chủ tịch Hồ Chí Minh về sức mạnh đại đoàn kết dân tộc."}, {"n": 78, "q": "Cuộc cách mạng đầu tiên của giai cấp công nhân và nhân dân lao động trên thế giới lật đổ chính quyền của giai cấp tư sản diễn ra ở nước nào?", "a": "Anh", "b": "Pháp", "c": "Đức", "d": "Mỹ", "ans": "B", "note": "Công xã Paris (Pháp, 1871) là cuộc cách mạng vô sản đầu tiên lật đổ chính quyền tư sản, dù chỉ tồn tại trong thời gian ngắn."}, {"n": 79, "q": "Cơ quan nào thống nhất quản lý nhà nước về tín ngưỡng, tôn giáo trong phạm vi cả nước?", "a": "Chính phủ", "b": "Bộ Tư pháp", "c": "Bộ Nội vụ", "d": "Ủy ban Dân tộc", "ans": "A", "note": "Chính phủ thống nhất quản lý nhà nước về tín ngưỡng, tôn giáo trên phạm vi cả nước (trực tiếp là Ban Tôn giáo Chính phủ thuộc Bộ Nội vụ)."}, {"n": 80, "q": "Tôn giáo và tín ngưỡng khác nhau ở điểm nào?", "a": "Tôn giáo có hệ thống giáo lý, giáo luật, lễ nghi, còn tín ngưỡng thì không", "b": "Tín ngưỡng có giáo lý, giáo luật và tính tổ chức chặt chẽ hơn tôn giáo", "c": "Tôn giáo chỉ liên quan đến các đấng siêu nhiên, còn tín ngưỡng thì không", "d": "Tôn giáo và tín ngưỡng là hoàn toàn đồng nhất", "ans": "A", "note": "Điểm khác biệt cơ bản: tôn giáo có hệ thống giáo lý, giáo luật, lễ nghi, tổ chức chặt chẽ; tín ngưỡng thì không có hệ thống này."}, {"n": 81, "q": "Biểu hiện của tính quần chúng trong tôn giáo là gì?", "a": "Tôn giáo là nơi sinh hoạt văn hóa, tinh thần của tầng lớp thống trị", "b": "Tôn giáo là nơi sinh hoạt văn hóa, tinh thần của đông đảo các tầng lớp nhân dân", "c": "Tôn giáo luôn kêu gọi đấu tranh chống bất công, nghèo đói, bạo lực", "d": "Tôn giáo là nơi sinh hoạt văn hóa, tinh thần của tầng lớp nhân dân lao động", "ans": "B", "note": "Tính quần chúng thể hiện ở việc tôn giáo là nơi sinh hoạt văn hóa, tinh thần của đông đảo các tầng lớp nhân dân (không riêng một giai tầng nào)."}, {"n": 82, "q": "Sự biến đổi trong lễ nghi của các tôn giáo trong xã hội hiện đại thể hiện tính chất nào của tôn giáo?", "a": "Tính bảo thủ", "b": "Tính lịch sử", "c": "Tính chính trị", "d": "Tính siêu nhiên", "ans": "B", "note": "Lễ nghi tôn giáo biến đổi theo thời đại thể hiện tính lịch sử của tôn giáo (ra đời, tồn tại, biến đổi theo điều kiện lịch sử)."}, {"n": 83, "q": "Khi con người chưa có khả năng nhận thức đúng đắn về tự nhiên, họ thường làm gì?", "a": "Thần thánh hóa các hiện tượng tự nhiên", "b": "Dựa vào khoa học để nghiên cứu", "c": "Phủ nhận thế giới khách quan", "d": "Tách rời khỏi cộng đồng", "ans": "A", "note": "Khi chưa nhận thức đúng đắn về tự nhiên, con người thường thần thánh hóa các hiện tượng tự nhiên — đây là nguồn gốc nhận thức của tôn giáo."}, {"n": 84, "q": "Về mặt cấu trúc, một tôn giáo hoàn chỉnh thường bao gồm các yếu tố cơ bản nào?", "a": "Hệ thống giáo lý, giáo luật, lễ nghi và tổ chức tôn giáo", "b": "Các giáo lý, giáo luật trong sinh hoạt thần thánh, lễ nghi tôn giáo", "c": "Hệ thống Thần linh, giáo luật trong sinh hoạt thần thánh, lễ nghi tôn giáo", "d": "Niềm tin, giáo luật trong sinh hoạt thần thánh, lễ nghi tôn giáo", "ans": "A", "note": "Một tôn giáo hoàn chỉnh gồm 4 yếu tố cơ bản: hệ thống giáo lý, giáo luật, lễ nghi và tổ chức tôn giáo."}, {"n": 85, "q": "Sự kiện nào góp phần nối liền hệ thống xã hội chủ nghĩa từ Châu Âu sang Châu Á năm 1949?", "a": "Nước Cộng hòa Nhân dân Trung Hoa ra đời", "b": "Nước Việt Nam Dân chủ Cộng hòa ra đời", "c": "Chiến tranh Triều Tiên kết thúc", "d": "Liên Xô chế tạo thành công bom nguyên tử", "ans": "A", "note": "Nước Cộng hòa Nhân dân Trung Hoa ra đời năm 1949, nối liền hệ thống XHCN từ châu Âu sang châu Á."}, {"n": 86, "q": "Vì sao tôn giáo vẫn tồn tại trong thời kỳ quá độ lên chủ nghĩa xã hội?", "a": "Vì chủ nghĩa xã hội vẫn còn tồn tại tình trạng bất bình đẳng, người bóc lột người", "b": "Vì các nguyên nhân kinh tế - xã hội, nhận thức, tâm lý cho sự ra đời và tồn tại của tôn giáo vẫn còn", "c": "Vì các thế lực thù địch vẫn lợi dụng tôn giáo để chống phá quá trình xây dựng CNXH", "d": "Vì tôn giáo đã trở thành một phần trong đời sống tinh thần của quần chúng nhân dân", "ans": "B", "note": "Tôn giáo tồn tại trong thời kỳ quá độ vì các nguyên nhân kinh tế - xã hội, nhận thức, tâm lý làm nảy sinh tôn giáo vẫn chưa mất đi hoàn toàn."}, {"n": 87, "q": "Quốc gia nào là lá cờ đầu của phong trào giải phóng dân tộc và xây dựng chủ nghĩa xã hội ở khu vực Châu Mỹ Latinh?", "a": "Venezuela", "b": "Chile", "c": "Cuba", "d": "Brazil", "ans": "C", "note": "Cuba là lá cờ đầu của phong trào giải phóng dân tộc và xây dựng CNXH ở khu vực Mỹ Latinh."}, {"n": 88, "q": "Mặt chính trị trong vấn đề tôn giáo thường biểu hiện rõ nhất khi nào?", "a": "Khi tín đồ thực hành các giáo lý, giáo luật, lễ nghi tôn giáo", "b": "Khi các thế lực thù địch lợi dụng vấn đề tôn giáo để chống phá nhà nước, gây chia rẽ dân tộc", "c": "Khi tôn giáo tổ chức các hoạt động từ thiện xã hội, đồng hành cùng với nhân dân trong lao động, sản xuất", "d": "Khi tôn giáo xuất bản kinh sách, thực hành giáo lý, lễ nghi tôn giáo", "ans": "B", "note": "Mặt chính trị của tôn giáo biểu hiện rõ nhất khi bị các thế lực thù địch lợi dụng để chống phá nhà nước, chia rẽ khối đại đoàn kết dân tộc."}, {"n": 89, "q": "Đâu là tiêu chí quan trọng nhất để đánh giá một gia đình văn hóa trong bối cảnh Việt Nam hiện nay?", "a": "Gia đình có thu nhập cao và địa vị xã hội lớn", "b": "Gia đình đông con và tuân thủ mọi nghi lễ truyền thống", "c": "Gia đình hòa thuận, bình đẳng, tiến bộ, hạnh phúc và thực hiện tốt nghĩa vụ công dân", "d": "Gia đình không bao giờ xảy ra tranh luận hay mâu thuẫn", "ans": "C", "note": "Tiêu chí gia đình văn hóa: hòa thuận, bình đẳng, tiến bộ, hạnh phúc, thực hiện tốt nghĩa vụ công dân — không phải về thu nhập hay hình thức bên ngoài."}, {"n": 90, "q": "Sự biến đổi của gia đình Việt Nam hiện nay chịu tác động mạnh mẽ nhất của yếu tố nào?", "a": "Sự thay đổi của các quy định trong Luật Hôn nhân và Gia đình", "b": "Tác động của các phong trào đấu tranh vì nữ quyền trên thế giới", "c": "Quá trình công nghiệp hóa, hiện đại hóa và hội nhập quốc tế", "d": "Sự gia tăng của các phương tiện truyền thông đại chúng hiện đại", "ans": "C", "note": "Quá trình CNH-HĐH và hội nhập quốc tế là yếu tố tác động mạnh mẽ, sâu sắc nhất đến sự biến đổi của gia đình Việt Nam hiện nay."}, {"n": 91, "q": "Đâu là phương hướng xây dựng gia đình Việt Nam hiện nay?", "a": "Phục hồi nguyên vẹn mô hình gia đình truyền thống với nhiều thế hệ cùng chung sống", "b": "Khuyến khích lối sống tự do, không bị ràng buộc bởi các trách nhiệm gia đình", "c": "Xây dựng gia đình no ấm, bình đẳng, tiến bộ, hạnh phúc và phát triển bền vững", "d": "Xóa bỏ chức năng kinh tế của gia đình, để nhà nước và xã hội đảm nhiệm", "ans": "C", "note": "Phương hướng đúng: xây dựng gia đình no ấm, bình đẳng, tiến bộ, hạnh phúc, phát triển bền vững."}, {"n": 92, "q": "Ý thức tự giác tộc người là gì?", "a": "Là ý thức về nguồn gốc và tộc danh của dân tộc mình", "b": "Ý thức về sự chung lưng đấu cật, đoàn kết đấu tranh chống thiên tai, địch họa để dựng nước và giữ nước", "c": "Là ý thức về tên tự gọi, về tiếng mẹ đẻ và các đặc trưng văn hóa tương đối bền vững", "d": "Là ý thức của mỗi tộc người trong xây dựng và bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa", "ans": "A", "note": "Ý thức tự giác tộc người là ý thức về nguồn gốc, tộc danh của dân tộc mình — yếu tố quan trọng để phân biệt tộc người này với tộc người khác."}, {"n": 93, "q": "Dân chủ XHCN ở Việt Nam được thực hiện thông qua hình thức nào?", "a": "Trưng cầu dân ý là duy nhất", "b": "Dân chủ đại diện và dân chủ trực tiếp", "c": "Không có bầu cử", "d": "Chỉ thông qua mạng xã hội", "ans": "B", "note": "Dân chủ XHCN ở Việt Nam thực hiện qua hai hình thức: dân chủ đại diện (qua các cơ quan dân cử) và dân chủ trực tiếp (nhân dân trực tiếp tham gia, giám sát)."}, {"n": 94, "q": "Việc các thành viên trong gia đình cùng nhau lao động, sản xuất, tạo ra của cải vật chất và bảo đảm đời sống vật chất là biểu hiện của chức năng nào?", "a": "Chức năng sinh sản", "b": "Chức năng văn hóa, giáo dục", "c": "Chức năng kinh tế", "d": "Chức năng tái tạo sức lao động", "ans": "C", "note": "Cùng lao động, sản xuất, tạo của cải vật chất là biểu hiện của chức năng kinh tế và tổ chức tiêu dùng của gia đình."}, {"n": 95, "q": "Tờ báo cách mạng đầu tiên của Việt Nam là:", "a": "Báo Nhân Dân", "b": "Báo Tiếng Dân", "c": "Báo Búa Liềm", "d": "Báo Thanh Niên", "ans": "D", "note": "Báo Thanh Niên do Nguyễn Ái Quốc sáng lập năm 1925 là tờ báo cách mạng đầu tiên của Việt Nam."}, {"n": 96, "q": "Việc truyền thụ các giá trị văn hóa, giữ gìn truyền thống cho thế hệ sau thuộc về chức năng nào của gia đình?", "a": "Chức năng kinh tế", "b": "Chức năng sinh sản và nuôi dưỡng", "c": "Chức năng tâm sinh lý", "d": "Chức năng giáo dục", "ans": "D", "note": "Truyền thụ giá trị văn hóa, gìn giữ truyền thống cho thế hệ sau thuộc chức năng giáo dục của gia đình."}, {"n": 97, "q": "Cơ sở hình thành nên gia đình là gì?", "a": "Quan hệ hôn nhân", "b": "Quan hệ văn hóa", "c": "Quan hệ chính trị", "d": "Quan hệ xã hội", "ans": "A", "note": "Quan hệ hôn nhân là cơ sở, nền tảng pháp lý và xã hội để hình thành nên gia đình."}, {"n": 98, "q": "Mô hình gia đình Việt Nam phổ biến trong bước chuyển biến từ \"xã hội nông nghiệp\" sang \"xã hội công nghiệp\" là mô hình nào?", "a": "Gia đình hạt nhân", "b": "Gia đình truyền thống", "c": "Gia đình nông nghiệp", "d": "Gia đình hiện đại", "ans": "A", "note": "Gia đình hạt nhân (bố mẹ và con cái) là mô hình phổ biến khi xã hội chuyển từ nông nghiệp sang công nghiệp."}, {"n": 99, "q": "Trong bối cảnh hội nhập quốc tế sâu rộng, dân tộc Việt Nam cần làm gì để giữ vững độc lập dân tộc?", "a": "Chú trọng công tác bảo vệ toàn vẹn lãnh thổ quốc gia", "b": "Tăng cường hội nhập kinh tế khu vực và thế giới", "c": "Giáo dục lòng yêu nước và giữ gìn, phát huy bản sắc văn hóa dân tộc", "d": "Mở rộng tiếp tục những tinh hoa văn hóa nhân loại", "ans": "C", "note": "Giáo dục lòng yêu nước, giữ gìn và phát huy bản sắc văn hóa dân tộc là giải pháp căn bản để giữ vững độc lập dân tộc trong hội nhập quốc tế."}, {"n": 100, "q": "Đâu là điều kiện tiên quyết bảo đảm thành công của công cuộc đổi mới, công nghiệp hoá, hiện đại hoá đất nước?", "a": "Sự lãnh đạo của Đảng Cộng sản Việt Nam", "b": "Sự quản lý của nhà nước XHCN Việt Nam", "c": "Sự đoàn kết của toàn dân", "d": "Sự lớn mạnh của giai cấp công nhân", "ans": "A", "note": "Sự lãnh đạo của Đảng Cộng sản Việt Nam là điều kiện tiên quyết, quyết định thành công của công cuộc đổi mới, CNH-HĐH đất nước."}, {"n": 101, "q": "Nguyên tắc nào được xem là \"hòn đá tảng\" trong chính sách tôn giáo của Đảng ta?", "a": "Tôn trọng tự do tín ngưỡng", "b": "Bài trừ mê tín dị đoan", "c": "Đoàn kết tôn giáo", "d": "Chống lợi dụng tôn giáo", "ans": "A", "note": "Tôn trọng và bảo đảm quyền tự do tín ngưỡng, tôn giáo được coi là nguyên tắc \"hòn đá tảng\" trong chính sách tôn giáo của Đảng."}, {"n": 102, "q": "Tôn giáo nội sinh có số tín đồ lớn nhất ở Việt Nam hiện nay là tôn giáo nào?", "a": "Hòa Hảo", "b": "Tịnh độ Cư sĩ Phật hội Việt Nam", "c": "Cao Đài", "d": "Phật giáo Tứ Ân Hiếu Nghĩa", "ans": "C", "note": "Cao Đài là tôn giáo nội sinh (ra đời tại Việt Nam) có số tín đồ lớn nhất trong các tôn giáo nội sinh."}, {"n": 103, "q": "Tính đến 2022, ở Việt Nam, Nhà nước đã công nhận bao nhiêu tổ chức tôn giáo?", "a": "43", "b": "36", "c": "38", "d": "39", "ans": "A", "note": "Tính đến năm 2022, Nhà nước đã công nhận 43 tổ chức tôn giáo thuộc 16 tôn giáo (theo Ban Tôn giáo Chính phủ)."}, {"n": 104, "q": "Hôn nhân tự nguyện, tiến bộ được dựa trên cơ sở chính là gì?", "a": "Sự sắp đặt của cha mẹ và gia đình hai bên", "b": "Tình yêu chân chính giữa nam và nữ", "c": "Sự phù hợp về địa vị xã hội và tài sản", "d": "Các yếu tố về phong tục, tập quán lạc hậu", "ans": "B", "note": "Hôn nhân tự nguyện, tiến bộ phải dựa trên cơ sở tình yêu chân chính giữa nam và nữ, không phải sự sắp đặt hay toan tính vật chất."}, {"n": 105, "q": "Đâu là điểm tựa tinh thần vô cùng lớn lao cho mỗi người?", "a": "Nhà trường", "b": "Chính phủ", "c": "Nhà nước", "d": "Gia đình", "ans": "D", "note": "Gia đình là điểm tựa tinh thần vô cùng lớn lao, là nơi nuôi dưỡng và bảo vệ mỗi cá nhân trong suốt cuộc đời."}], "part2": [{"n": 1, "q": "Các hình thức quá độ lên Chủ nghĩa xã hội?", "a": "Có hai hình thức: (1) Quá độ trực tiếp — từ các nước tư bản chủ nghĩa phát triển lên chủ nghĩa xã hội; (2) Quá độ gián tiếp — bỏ qua chế độ tư bản chủ nghĩa (áp dụng cho các nước như Việt Nam)."}, {"n": 2, "q": "Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam mang bản chất của giai cấp nào?", "a": "Mang bản chất giai cấp công nhân, đồng thời có tính nhân dân rộng rãi và tính dân tộc sâu sắc."}, {"n": 3, "q": "Nền tảng tư tưởng của quá trình xây dựng chủ nghĩa xã hội ở Việt Nam?", "a": "Chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh."}, {"n": 4, "q": "Nhà nước dân chủ đầu tiên ra đời ở đâu?", "a": "Ở Athens (Hy Lạp cổ đại)."}, {"n": 5, "q": "Việt Nam là một quốc gia đơn nhất về tôn giáo và dân tộc. Nhận định này đúng hay sai? Giải thích ngắn gọn.", "a": "Sai. Vì Việt Nam có 54 dân tộc - tộc người và 16 tôn giáo được thừa nhận tư cách pháp nhân, không phải quốc gia đơn nhất về dân tộc và tôn giáo."}, {"n": 6, "q": "Các giai đoạn trong hình thái kinh tế - xã hội cộng sản chủ nghĩa theo quan điểm của Chủ nghĩa Mác – Lênin?", "a": "Gồm hai giai đoạn: chủ nghĩa xã hội và chủ nghĩa cộng sản."}, {"n": 7, "q": "Dân chủ là giành cho tất cả nhân dân. Nhận định này đúng hay sai? Giải thích.", "a": "Sai. Trong giai đoạn xã hội có phân chia giai cấp, xét ở góc độ chính trị, dân chủ mang bản chất của giai cấp thống trị."}, {"n": 8, "q": "Tuyên ngôn của Đảng Cộng sản được xuất bản vào năm nào?", "a": "Năm 1848."}, {"n": 9, "q": "Theo Hiến pháp năm 2013, nước Cộng hoà xã hội chủ nghĩa Việt Nam bao gồm những bộ phận lãnh thổ nào?", "a": "Theo Điều 1 Hiến pháp năm 2013, lãnh thổ Việt Nam bao gồm: đất liền, hải đảo, vùng biển và vùng trời."}, {"n": 10, "q": "Vì sao giai cấp công nhân Việt Nam có thuận lợi khi thực hiện liên minh với giai cấp nông dân và tầng lớp trí thức?", "a": "Vì xét ở nguồn gốc giai cấp, giai cấp công nhân Việt Nam mang truyền thống đoàn kết của dân tộc Việt Nam, có mối liên hệ tự nhiên, chặt chẽ với giai cấp nông dân và các tầng lớp lao động khác."}, {"n": 11, "q": "Thời kỳ quá độ lên CNXH ở VN bắt đầu lúc nào?", "a": "Sau năm 1975, khi đất nước thống nhất, trên phạm vi cả nước."}, {"n": 12, "q": "Nguồn gốc xuất thân của đại bộ phận công nhân Việt Nam?", "a": "Từ giai cấp nông dân."}, {"n": 13, "q": "Trình bày ngắn gọn nội dung sứ mệnh lịch sử của giai cấp công nhân.", "a": "Xóa bỏ chủ nghĩa tư bản, xây dựng chủ nghĩa cộng sản văn minh."}, {"n": 14, "q": "Hoạt động của Nhà nước được giám sát bởi nhân dân được thực hiện theo phương châm nào?", "a": "Dân biết, dân bàn, dân làm, dân kiểm tra."}, {"n": 15, "q": "Để thực hiện thành công cách mạng xã hội chủ nghĩa thì giai cấp công nhân cần liên minh với những giai tầng xã hội nào?", "a": "Giai cấp công nhân liên minh với giai cấp nông dân và đội ngũ trí thức (liên minh công - nông - trí thức)."}, {"n": 16, "q": "Bối cảnh lịch sử dẫn đến sự ra đời của giai cấp công nhân Việt Nam?", "a": "Thực dân Pháp đặt ách áp bức, đô hộ và triển khai chính sách khai thác thuộc địa."}, {"n": 17, "q": "Đường lối cơ bản, xuyên suốt của cách mạng Việt Nam?", "a": "Độc lập dân tộc gắn liền với chủ nghĩa xã hội."}, {"n": 18, "q": "Nhiệm vụ quan trọng nhất trên lĩnh vực kinh tế cần thực hiện trong thời kỳ quá độ lên CNXH ở Việt Nam?", "a": "Công nghiệp hóa, hiện đại hóa."}, {"n": 19, "q": "Sự khác biệt của dân chủ xã hội chủ nghĩa với dân chủ tư bản chủ nghĩa ở góc độ bản chất giai cấp?", "a": "Dân chủ xã hội chủ nghĩa mang bản chất của giai cấp công nhân, có tính nhân dân rộng rãi và tính dân tộc sâu sắc."}, {"n": 20, "q": "Phạm trù nào được coi là cơ bản nhất, là xuất phát điểm của chủ nghĩa xã hội khoa học?", "a": "Sứ mệnh lịch sử của giai cấp công nhân."}, {"n": 21, "q": "Nêu sứ mệnh lịch sử của giai cấp công nhân trên lĩnh vực chính trị.", "a": "Xóa bỏ chủ nghĩa tư bản, xây dựng chủ nghĩa cộng sản văn minh."}, {"n": 22, "q": "Mục tiêu tổng quát của cách mạng Việt Nam?", "a": "Độc lập dân tộc gắn liền với chủ nghĩa xã hội; xây dựng nước Việt Nam dân giàu, nước mạnh, dân chủ, công bằng, văn minh."}, {"n": 23, "q": "Ai là người viết tác phẩm \"Không tưởng\" (Utopia)?", "a": "Thomas More (Tô-mát Mo-rơ)."}, {"n": 24, "q": "Làm sao để nhận diện được \"cách mạng màu\"?", "a": "Đối tượng mà chủ mưu \"cách mạng màu\" nhắm vào là người dân có nhận thức thấp, hám lợi ích trước mắt, đội ngũ sinh viên - học sinh, trí thức còn non nớt trong lập trường chính trị; chúng luôn dựng lên các ngọn cờ \"dân chủ\", \"tôn giáo\", \"chủ quyền\"... để kích động biểu tình, bạo loạn."}, {"n": 25, "q": "Hình thức đầu tiên của chuyên chính vô sản trên hiện thực?", "a": "Công xã Paris (1871)."}, {"n": 26, "q": "Các thế lực thù địch, phản động thường thực hiện chiến lược \"diễn biến hòa bình\" trên các lĩnh vực nào?", "a": "Chính trị, kinh tế, văn hóa - tư tưởng, xã hội,..."}, {"n": 27, "q": "Ba phát kiến vĩ đại của C. Mác và Ph. Ănghen?", "a": "Chủ nghĩa duy vật lịch sử - Học thuyết giá trị thặng dư - Học thuyết về sứ mệnh lịch sử của giai cấp công nhân."}, {"n": 28, "q": "Đảng cộng sản Việt Nam được thành lập vào lúc nào?", "a": "Ngày 03/02/1930."}, {"n": 29, "q": "Nhà nước dân chủ đầu tiên ra đời ở đâu?", "a": "Ở Athens (Hy Lạp cổ đại)."}, {"n": 30, "q": "Những điều kiện chủ quan để giai cấp công nhân thực hiện thành công sứ mệnh lịch sử xóa bỏ CNTB và xây dựng Chủ nghĩa cộng sản văn minh?", "a": "Giai cấp công nhân lớn mạnh về số lượng và chất lượng; có Đảng Cộng sản lãnh đạo."}], "part3": {"c1": {"q": "Làm rõ tính tất yếu và đặc điểm của thời kỳ quá độ lên Chủ nghĩa xã hội. Liên hệ làm rõ tính tất yếu và đặc trưng của thời kỳ quá độ lên Chủ nghĩa xã hội ở Việt Nam. Sinh viên có vai trò như thế nào trong sự nghiệp xây dựng CNXH ở Việt Nam?", "sections": [{"h": "a) Tính tất yếu khách quan của thời kỳ quá độ lên CNXH", "paras": ["CNTB và CNXH khác nhau về bản chất (CNTB dựa trên chế độ tư hữu tư liệu sản xuất, còn CNXH dựa trên chế độ công hữu), do đó cần một thời kỳ cải biến cách mạng sâu sắc, toàn diện trên tất cả các lĩnh vực để chuyển từ xã hội cũ sang xã hội mới.", "CNXH được xây dựng trên nền sản xuất đại công nghiệp có trình độ cao, nhưng ở nhiều nước lực lượng sản xuất chưa được xã hội hóa cao độ theo đúng yêu cầu của CNXH, cần có thời gian để tổ chức, sắp xếp lại.", "Các quan hệ xã hội của CNXH không tự phát nảy sinh trong lòng CNTB mà là kết quả của quá trình xây dựng, cải tạo có ý thức, có kế hoạch của nhà nước chuyên chính vô sản.", "Xây dựng CNXH là công cuộc mới mẻ, khó khăn, phức tạp, đòi hỏi thời gian để Đảng và nhân dân từng bước nhận thức, vừa làm vừa rút kinh nghiệm."]}, {"h": "b) Đặc điểm của thời kỳ quá độ lên CNXH", "paras": ["Thời kỳ quá độ là thời kỳ cải biến cách mạng sâu sắc, toàn diện, từng bước trên tất cả các lĩnh vực đời sống xã hội, thể hiện:", "- Trên lĩnh vực kinh tế: tồn tại nền kinh tế nhiều thành phần, đan xen giữa yếu tố cũ và mới.", "- Trên lĩnh vực chính trị: giai cấp công nhân nắm và sử dụng quyền lực nhà nước để trấn áp giai cấp tư sản, tiến hành xây dựng xã hội mới.", "- Trên lĩnh vực tư tưởng - văn hóa: còn tồn tại đan xen nhiều tư tưởng, văn hóa khác nhau, cuộc đấu tranh giữa cái cũ và cái mới diễn ra gay gắt, phức tạp.", "- Trên lĩnh vực xã hội: còn tồn tại nhiều giai cấp, tầng lớp khác nhau, vừa hợp tác vừa đấu tranh với nhau."]}, {"h": "c) Liên hệ tính tất yếu và đặc trưng của thời kỳ quá độ lên CNXH ở Việt Nam", "paras": ["Việt Nam quá độ lên CNXH bỏ qua chế độ TBCN (quá độ gián tiếp), tức là bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng TBCN, nhưng tiếp thu, kế thừa những thành tựu của nhân loại đạt được dưới CNTB, đặc biệt về khoa học - công nghệ.", "Tính tất yếu: xuất phát từ đặc điểm lịch sử dân tộc (thuộc địa nửa phong kiến), từ sự lựa chọn của Đảng và nhân dân gắn độc lập dân tộc với CNXH, phù hợp xu thế phát triển của thời đại.", "Đặc trưng: là quá trình lâu dài, khó khăn, phức tạp, trải qua nhiều chặng đường, nhiều hình thức tổ chức kinh tế - xã hội mang tính quá độ; xây dựng nền kinh tế thị trường định hướng XHCN, Nhà nước pháp quyền XHCN, nền văn hóa tiên tiến đậm đà bản sắc dân tộc, dưới sự lãnh đạo của Đảng Cộng sản Việt Nam."]}, {"h": "d) Vai trò của sinh viên trong sự nghiệp xây dựng CNXH ở Việt Nam", "paras": ["Ra sức học tập, rèn luyện tri thức, kỹ năng, đạo đức, bản lĩnh chính trị để trở thành nguồn nhân lực chất lượng cao phục vụ công nghiệp hóa, hiện đại hóa đất nước.", "Tin tưởng, kiên định vào con đường đi lên CNXH, chủ động đấu tranh phản bác các quan điểm sai trái, thù địch.", "Tích cực tham gia các phong trào tình nguyện, xây dựng và bảo vệ Tổ quốc, giữ gìn bản sắc văn hóa dân tộc.", "Phát huy tinh thần sáng tạo, khởi nghiệp, đổi mới, đóng góp vào sự phát triển kinh tế - xã hội của đất nước."]}]}, "c2": {"q": "Phân tích sứ mệnh lịch sử của giai cấp công nhân. Những biến đổi tích cực của giai cấp công nhân Việt Nam hiện nay và sứ mệnh lịch sử của giai cấp công nhân Việt Nam hiện nay.", "sections": [{"h": "a) Sứ mệnh lịch sử của giai cấp công nhân", "paras": ["Sứ mệnh lịch sử của giai cấp công nhân là xoá bỏ chế độ tư bản chủ nghĩa, xoá bỏ chế độ người bóc lột người, giải phóng giai cấp công nhân, nhân dân lao động và toàn thể nhân loại khỏi mọi sự áp bức, bóc lột, nghèo nàn lạc hậu; xây dựng xã hội mới thực sự tốt đẹp - chủ nghĩa xã hội và chủ nghĩa cộng sản.", "+ Chính trị - xã hội: Xây dựng nhà nước XHCN và thực hiện quá trình cải tạo xã hội cũ, xây dựng xã hội mới - xã hội XHCN.", "+ Kinh tế: Xây dựng tiền đề vật chất - kỹ thuật cho xã hội mới - xã hội XHCN.", "+ Văn hóa - tư tưởng: cải tạo cái cũ, lỗi thời, lạc hậu và xây dựng yếu tố tiến bộ như xây dựng hệ giá trị mới lao động, công bằng, dân chủ, bình đẳng và tự do."]}, {"h": "b) Những biến đổi tích cực của giai cấp công nhân Việt Nam hiện nay", "paras": ["Giai cấp công nhân nước ta phát triển nhanh về số lượng, đa dạng về cơ cấu thành phần và ngành nghề. Giai cấp công nhân ngày càng được nâng cao về trình độ chuyên môn nghề nghiệp, hình thành tác phong và kỷ luật lao động theo hướng hiện đại. Giai cấp công nhân nước ta có nhiều cơ hội việc làm, đời sống vật chất và tinh thần ngày càng được cải thiện."]}, {"h": "c) Sứ mệnh lịch sử của giai cấp công nhân Việt Nam", "paras": ["- Là giai cấp lãnh đạo cách mạng thông qua đội tiền phong là Đảng Cộng sản Việt Nam;", "- Giai cấp đại diện cho phương thức sản xuất tiên tiến, giai cấp tiên phong trong sự nghiệp xây dựng chủ nghĩa xã hội, lực lượng đi đầu trong sự nghiệp công nghiệp hoá, hiện đại hoá đất nước vì mục tiêu dân giàu, nước mạnh, xã hội công bằng, dân chủ, văn minh;", "- Lực lượng nòng cốt trong liên minh giai cấp công nhân với giai cấp nông dân và đội ngũ trí thức dưới sự lãnh đạo của Đảng."]}]}}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+
+// ---------- Generic in-page confirm (replaces native confirm()) ----------
+function askConfirm(title, body, okLabel, onConfirm){
+  const overlay = document.getElementById('genericConfirmOverlay');
+  document.getElementById('genericConfirmTitle').textContent = title;
+  document.getElementById('genericConfirmBody').textContent = body;
+  const okBtn = document.getElementById('genericConfirmOk');
+  okBtn.textContent = okLabel || 'Xác nhận';
+  overlay.classList.add('show');
+
+  const cleanup = ()=>{
+    overlay.classList.remove('show');
+    okBtn.removeEventListener('click', onOk);
+    cancelBtn.removeEventListener('click', onCancel);
+    overlay.removeEventListener('click', onOverlay);
+  };
+  const onOk = ()=>{ cleanup(); onConfirm(); };
+  const onCancel = ()=>{ cleanup(); };
+  const onOverlay = (e)=>{ if(e.target.id==='genericConfirmOverlay') cleanup(); };
+  const cancelBtn = document.getElementById('genericConfirmCancel');
+
+  okBtn.addEventListener('click', onOk);
+  cancelBtn.addEventListener('click', onCancel);
+  overlay.addEventListener('click', onOverlay);
+}
+
+// ---------- Navigation ----------
+const views = document.querySelectorAll('.view');
+const tabs = document.querySelectorAll('.nav-tab');
+function goto(view){
+  views.forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  tabs.forEach(t=>t.classList.toggle('active', t.dataset.view===view));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+tabs.forEach(t=> t.addEventListener('click', ()=>goto(t.dataset.view)));
+document.querySelectorAll('[data-goto]').forEach(el=>{
+  el.addEventListener('click', ()=>goto(el.dataset.goto));
+});
+
+// ---------- PART 1: Quiz engine ----------
+const P1 = DATA.part1; // [{n,q,a,b,c,d,ans,note}]
+const state = {
+  answers: {},  // n -> letter chosen
+  flagged: {},  // n -> bool
+  order: P1.map(x=>x.n),
+  filter: 'all',
+  cursor: 0,
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem('cnxh_quiz_state');
+    if(raw){
+      const s = JSON.parse(raw);
+      state.answers = s.answers || {};
+      state.flagged = s.flagged || {};
+    }
+  }catch(e){}
+}
+function saveState(){
+  try{
+    localStorage.setItem('cnxh_quiz_state', JSON.stringify({answers:state.answers, flagged:state.flagged}));
+  }catch(e){}
+}
+loadState();
+
+function currentList(){
+  if(state.filter==='flagged') return P1.filter(x=>state.flagged[x.n]);
+  if(state.filter==='wrong') return P1.filter(x=>state.answers[x.n] && state.answers[x.n]!==x.ans);
+  return P1;
+}
+
+function renderP1(){
+  const list = currentList();
+  if(list.length===0){
+    document.getElementById('p1-card').innerHTML = `
+      <p style="text-align:center;color:var(--ink-soft);padding:60px 0 20px;">Không có câu nào trong bộ lọc này.</p>
+      <div style="text-align:center;padding-bottom:40px;">
+        <button class="nav-btn" id="emptyBackBtn">← Về tất cả câu hỏi</button>
+      </div>
+    `;
+    document.getElementById('p1-sub').textContent = '0 / 0';
+    const backBtn = document.getElementById('emptyBackBtn');
+    if(backBtn) backBtn.addEventListener('click', ()=>{
+      state.filter='all'; state.cursor=0;
+      document.querySelectorAll('#view-part1 .quiz-toolbar .toolbar-btn').forEach(b=>b.classList.remove('on'));
+      document.getElementById('p1-filter-all').classList.add('on');
+      renderP1();
+    });
+    return;
+  }
+  if(state.cursor >= list.length) state.cursor = list.length - 1;
+  if(state.cursor < 0) state.cursor = 0;
+  const item = list[state.cursor];
+  const chosen = state.answers[item.n];
+  const answered = !!chosen;
+
+  document.getElementById('p1-sub').textContent = `Câu ${state.cursor+1} / ${list.length} (Câu gốc số ${item.n})`;
+
+  const letters = ['a','b','c','d'];
+  let optsHtml = '';
+  letters.forEach(L=>{
+    let cls = 'option';
+    if(answered){
+      cls += ' disabled';
+      if(L === item.ans.toLowerCase()) cls += ' correct';
+      else if(L === chosen.toLowerCase()) cls += ' wrong';
+    } else if(chosen && chosen.toLowerCase()===L){
+      cls += ' selected';
+    }
+    optsHtml += `<div class="${cls}" data-letter="${L}">
+      <div class="letter">${L.toUpperCase()}</div>
+      <div class="txt">${item[L]}</div>
+    </div>`;
+  });
+
+  const flaggedNow = !!state.flagged[item.n];
+
+  document.getElementById('p1-card').innerHTML = `
+    <div class="qcard-top">
+      <div class="qcard-index">Câu ${item.n}</div>
+      <button class="flag-btn ${flaggedNow?'flagged':''}" id="flagBtn" title="Đánh dấu để ôn lại">${flaggedNow?'★':'☆'}</button>
+    </div>
+    <div class="qcard-question">${item.q}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="explain-box ${answered?'show':''}" id="explainBox">
+      <b>Đáp án: ${item.ans}</b> — ${item.note}
+    </div>
+    <div class="qcard-nav">
+      <button class="nav-btn" id="prevBtn" ${state.cursor===0?'disabled':''}>← Câu trước</button>
+      <button class="nav-btn" id="nextBtn" ${state.cursor===list.length-1?'disabled':''}>Câu tiếp →</button>
+    </div>
+  `;
+
+  document.querySelectorAll('#p1-card .option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(state.answers[item.n]) return;
+      state.answers[item.n] = opt.dataset.letter.toUpperCase();
+      saveState();
+      renderP1();
+      updateProgress();
+    });
+  });
+  document.getElementById('flagBtn').addEventListener('click', ()=>{
+    state.flagged[item.n] = !state.flagged[item.n];
+    saveState();
+    renderP1();
+  });
+  document.getElementById('prevBtn').addEventListener('click', ()=>{ state.cursor--; renderP1(); });
+  document.getElementById('nextBtn').addEventListener('click', ()=>{ state.cursor++; renderP1(); });
+}
+
+function updateProgress(){
+  const total = P1.length;
+  const done = Object.keys(state.answers).length;
+  const correct = P1.filter(x=>state.answers[x.n]===x.ans).length;
+  document.getElementById('p1-progress').style.width = (done/total*100)+'%';
+  document.getElementById('p1-progress-text').textContent = `${done} / ${total} đã làm · ${correct} đúng`;
+}
+
+document.getElementById('p1-filter-all').addEventListener('click', function(){
+  state.filter='all'; state.cursor=0;
+  document.querySelectorAll('#view-part1 .quiz-toolbar .toolbar-btn').forEach(b=>b.classList.remove('on'));
+  this.classList.add('on'); renderP1();
+});
+document.getElementById('p1-filter-flagged').addEventListener('click', function(){
+  state.filter='flagged'; state.cursor=0;
+  document.querySelectorAll('#view-part1 .quiz-toolbar .toolbar-btn').forEach(b=>b.classList.remove('on'));
+  this.classList.add('on'); renderP1();
+});
+document.getElementById('p1-filter-wrong').addEventListener('click', function(){
+  state.filter='wrong'; state.cursor=0;
+  document.querySelectorAll('#view-part1 .quiz-toolbar .toolbar-btn').forEach(b=>b.classList.remove('on'));
+  this.classList.add('on'); renderP1();
+});
+document.getElementById('p1-jump-btn').addEventListener('click', ()=>{
+  const n = parseInt(document.getElementById('p1-jump').value, 10);
+  if(!n) return;
+  const list = currentList();
+  const idx = list.findIndex(x=>x.n===n);
+  if(idx>=0){ state.cursor = idx; renderP1(); }
+});
+document.getElementById('p1-reset').addEventListener('click', ()=>{
+  askConfirm(
+    'Làm lại từ đầu?',
+    'Toàn bộ câu đã trả lời và đánh dấu sẽ bị xóa. Không thể hoàn tác.',
+    'Xóa và làm lại',
+    ()=>{
+      state.answers = {}; state.flagged = {}; state.cursor = 0; state.filter = 'all';
+      document.querySelectorAll('#view-part1 .quiz-toolbar .toolbar-btn').forEach(b=>b.classList.remove('on'));
+      document.getElementById('p1-filter-all').classList.add('on');
+      saveState(); renderP1(); updateProgress();
+    }
+  );
+});
+
+renderP1();
+updateProgress();
+
+// ---------- EXAM MODE ----------
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+const examSetup = {
+  count: 20,
+  shuffleQ: true,
+  shuffleA: true,
+  minutes: 0,
+};
+
+function refreshSetupSummary(){
+  const parts = [];
+  parts.push(`${examSetup.count} câu`);
+  parts.push(examSetup.shuffleQ ? 'trộn câu hỏi' : 'giữ thứ tự gốc');
+  parts.push(examSetup.shuffleA ? 'trộn đáp án' : 'giữ đáp án gốc');
+  parts.push(examSetup.minutes>0 ? `giới hạn ${examSetup.minutes} phút` : 'không giới hạn thời gian');
+  document.getElementById('setupSummary').textContent = 'Đề thi: ' + parts.join(' · ') + '.';
+}
+
+document.querySelectorAll('#setup-count-chips .chip').forEach(chip=>{
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('#setup-count-chips .chip').forEach(c=>c.classList.remove('active'));
+    this.classList.add('active');
+    examSetup.count = parseInt(this.dataset.count, 10);
+    refreshSetupSummary();
+  });
+});
+document.querySelectorAll('#setup-time-chips .chip').forEach(chip=>{
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('#setup-time-chips .chip').forEach(c=>c.classList.remove('active'));
+    this.classList.add('active');
+    examSetup.minutes = parseInt(this.dataset.min, 10);
+    refreshSetupSummary();
+  });
+});
+document.getElementById('opt-shuffle-q').addEventListener('change', function(){
+  examSetup.shuffleQ = this.checked; refreshSetupSummary();
+});
+document.getElementById('opt-shuffle-a').addEventListener('change', function(){
+  examSetup.shuffleA = this.checked; refreshSetupSummary();
+});
+// defaults
+document.querySelector('#setup-count-chips .chip[data-count="20"]').classList.add('active');
+document.querySelector('#setup-time-chips .chip[data-min="0"]').classList.add('active');
+refreshSetupSummary();
+
+// ---- exam runtime state ----
+const exam = {
+  questions: [],   // array of {n,q,options:[{letter,text,isCorrect}],note,userAnswer:null}
+  cursor: 0,
+  timer: null,
+  secondsLeft: 0,
+  submitted: false,
+};
+
+document.getElementById('startExamBtn').addEventListener('click', ()=>{
+  let pool = P1.slice();
+  if(examSetup.shuffleQ) pool = shuffleArr(pool);
+  pool = pool.slice(0, examSetup.count);
+
+  exam.questions = pool.map(item=>{
+    const letters = ['a','b','c','d'];
+    let opts = letters.map(L=>({letter:L, text:item[L], isCorrect: L===item.ans.toLowerCase()}));
+    if(examSetup.shuffleA) opts = shuffleArr(opts);
+    return { n:item.n, q:item.q, note:item.note, correctAns:item.ans, options:opts, userAnswer:null };
+  });
+  exam.cursor = 0;
+  exam.submitted = false;
+  goto('exam-run');
+  renderExamGrid();
+  renderExamCard();
+  setupExamTimer();
+});
+
+function setupExamTimer(){
+  clearInterval(exam.timer);
+  const timerEl = document.getElementById('exam-timer');
+  if(examSetup.minutes <= 0){
+    timerEl.style.display = 'none';
+    return;
+  }
+  timerEl.style.display = 'inline-flex';
+  exam.secondsLeft = examSetup.minutes * 60;
+  updateTimerDisplay();
+  exam.timer = setInterval(()=>{
+    exam.secondsLeft--;
+    updateTimerDisplay();
+    if(exam.secondsLeft <= 0){
+      clearInterval(exam.timer);
+      submitExam();
+    }
+  }, 1000);
+}
+function updateTimerDisplay(){
+  const m = Math.floor(exam.secondsLeft/60);
+  const s = exam.secondsLeft%60;
+  document.getElementById('exam-timer-text').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('exam-timer').classList.toggle('low', exam.secondsLeft<=60);
+}
+
+function renderExamGrid(){
+  const grid = document.getElementById('exam-grid');
+  grid.innerHTML = '';
+  exam.questions.forEach((q, i)=>{
+    const dot = document.createElement('div');
+    dot.className = 'exam-dot' + (q.userAnswer?' answered':'') + (i===exam.cursor?' current':'');
+    dot.textContent = i+1;
+    dot.addEventListener('click', ()=>{ exam.cursor = i; renderExamGrid(); renderExamCard(); });
+    grid.appendChild(dot);
+  });
+}
+
+function renderExamCard(){
+  const q = exam.questions[exam.cursor];
+  document.getElementById('exam-sub').textContent = `Câu ${exam.cursor+1} / ${exam.questions.length}`;
+  const done = exam.questions.filter(x=>x.userAnswer).length;
+  document.getElementById('exam-progress').style.width = (done/exam.questions.length*100)+'%';
+  document.getElementById('exam-progress-text').textContent = `${done} / ${exam.questions.length} đã làm`;
+
+  let optsHtml = '';
+  q.options.forEach(opt=>{
+    const sel = q.userAnswer === opt.letter;
+    optsHtml += `<div class="option ${sel?'selected':''}" data-letter="${opt.letter}">
+      <div class="letter">${opt.letter.toUpperCase()}</div>
+      <div class="txt">${opt.text}</div>
+    </div>`;
+  });
+
+  document.getElementById('exam-card').innerHTML = `
+    <div class="qcard-top">
+      <div class="qcard-index">Câu ${exam.cursor+1}</div>
+    </div>
+    <div class="qcard-question">${q.q}</div>
+    <div class="options">${optsHtml}</div>
+    <div class="qcard-nav">
+      <button class="nav-btn" id="examPrevBtn" ${exam.cursor===0?'disabled':''}>← Câu trước</button>
+      <button class="nav-btn" id="examNextBtn" ${exam.cursor===exam.questions.length-1?'disabled':''}>Câu tiếp →</button>
+    </div>
+  `;
+  document.querySelectorAll('#exam-card .option').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      q.userAnswer = opt.dataset.letter;
+      renderExamGrid();
+      renderExamCard();
+    });
+  });
+  document.getElementById('examPrevBtn').addEventListener('click', ()=>{ exam.cursor--; renderExamGrid(); renderExamCard(); });
+  document.getElementById('examNextBtn').addEventListener('click', ()=>{ exam.cursor++; renderExamGrid(); renderExamCard(); });
+}
+
+document.getElementById('examExitBtn').addEventListener('click', ()=>{
+  askConfirm(
+    'Thoát khỏi bài thi?',
+    'Kết quả sẽ không được lưu nếu bạn thoát mà không nộp bài.',
+    'Thoát, không nộp',
+    ()=>{ clearInterval(exam.timer); goto('home'); }
+  );
+});
+document.getElementById('examSubmitBtn').addEventListener('click', ()=>{
+  const unanswered = exam.questions.filter(x=>!x.userAnswer).length;
+  if(unanswered>0){
+    askConfirm(
+      'Còn câu chưa trả lời',
+      `Bạn còn ${unanswered} câu chưa trả lời. Vẫn muốn nộp bài?`,
+      'Nộp bài ngay',
+      ()=>submitExam()
+    );
+  } else {
+    submitExam();
+  }
+});
+
+function submitExam(){
+  clearInterval(exam.timer);
+  exam.submitted = true;
+  const total = exam.questions.length;
+  const correct = exam.questions.filter(q=>q.userAnswer && q.options.find(o=>o.letter===q.userAnswer).isCorrect).length;
+  const wrong = exam.questions.filter(q=>q.userAnswer && !q.options.find(o=>o.letter===q.userAnswer).isCorrect).length;
+  const blank = total - correct - wrong;
+  const pct = Math.round(correct/total*100);
+
+  document.getElementById('exam-result-summary').innerHTML = `
+    <div class="result-card">
+      <div class="quiz-sub">Điểm số của bạn</div>
+      <div class="result-score">${pct}<span style="font-size:28px;">%</span></div>
+      <div class="result-label">${correct} / ${total} câu đúng</div>
+      <div class="result-breakdown">
+        <div class="rb-item ok"><div class="n">${correct}</div><div class="l">Đúng</div></div>
+        <div class="rb-item bad"><div class="n">${wrong}</div><div class="l">Sai</div></div>
+        <div class="rb-item"><div class="n">${blank}</div><div class="l">Bỏ trống</div></div>
+      </div>
+    </div>
+  `;
+
+  const reviewList = document.getElementById('exam-review-list');
+  reviewList.innerHTML = '';
+  exam.questions.forEach((q, i)=>{
+    const correctOpt = q.options.find(o=>o.isCorrect);
+    const status = !q.userAnswer ? 'blank' : (q.userAnswer===correctOpt.letter ? 'correct' : 'wrong');
+    const div = document.createElement('div');
+    div.className = 'review-item ' + status;
+    let optsHtml = '';
+    q.options.forEach(opt=>{
+      let cls = 'review-opt';
+      if(opt.isCorrect) cls += ' is-correct';
+      else if(q.userAnswer===opt.letter) cls += ' is-wrong-pick';
+      optsHtml += `<div class="${cls}">${opt.letter.toUpperCase()}. ${opt.text}</div>`;
+    });
+    const statusLabel = status==='correct' ? '✓ Đúng' : status==='wrong' ? '✗ Sai' : '— Bỏ trống';
+    div.innerHTML = `
+      <div class="review-q">Câu ${i+1} (gốc số ${q.n}) — <span style="color:${status==='correct'?'var(--pine)':status==='wrong'?'var(--seal)':'var(--gold)'}">${statusLabel}</span><br>${q.q}</div>
+      <div class="review-opts">${optsHtml}</div>
+      <div class="review-note"><b>Giải thích:</b> ${q.note}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+
+  goto('exam-result');
+}
+
+// ---------- PART 2 ----------
+const p2list = document.getElementById('p2-list');
+DATA.part2.forEach(item=>{
+  const div = document.createElement('div');
+  div.className = 'sa-card';
+  div.innerHTML = `
+    <div class="sa-q"><span class="sa-num">${item.n}.</span>${item.q}</div>
+    <div class="sa-toggle" data-n="${item.n}">Xem đáp án tham khảo ▾</div>
+    <div class="sa-answer" id="sa-ans-${item.n}">${item.a}</div>
+  `;
+  p2list.appendChild(div);
+});
+document.querySelectorAll('.sa-toggle').forEach(t=>{
+  t.addEventListener('click', function(){
+    const n = this.dataset.n;
+    const box = document.getElementById('sa-ans-'+n);
+    box.classList.toggle('show');
+    this.textContent = box.classList.contains('show') ? 'Ẩn đáp án ▴' : 'Xem đáp án tham khảo ▾';
+  });
+});
+let allShown2 = false;
+document.getElementById('p2-toggle-all').addEventListener('click', function(){
+  allShown2 = !allShown2;
+  document.querySelectorAll('#p2-list .sa-answer').forEach(b=> b.classList.toggle('show', allShown2));
+  document.querySelectorAll('#p2-list .sa-toggle').forEach(t=> t.textContent = allShown2 ? 'Ẩn đáp án ▴' : 'Xem đáp án tham khảo ▾');
+  this.textContent = allShown2 ? 'Ẩn tất cả đáp án' : 'Hiện tất cả đáp án';
+});
+
+// ---------- PART 3 ----------
+const p3list = document.getElementById('p3-list');
+['c1','c2'].forEach((key, idx)=>{
+  const essay = DATA.part3[key];
+  const div = document.createElement('div');
+  div.className = 'essay-card';
+  let secHtml = '';
+  essay.sections.forEach(sec=>{
+    secHtml += `<div class="essay-sec-h">${sec.h}</div>`;
+    sec.paras.forEach(p=>{
+      secHtml += `<div class="essay-sec-p">${p}</div>`;
+    });
+  });
+  div.innerHTML = `<div class="essay-q">Câu ${idx+1}: ${essay.q}</div>${secHtml}`;
+  p3list.appendChild(div);
+});
+</script>
+</body>
+</html>
